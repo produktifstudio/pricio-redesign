@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pricio: find the stores that sell what you sell</title>
-<meta name="description" content="Type your store’s address. Stores that sell what you sell show up in about 20 seconds. 3-day free trial, then $99/month.">
+<meta name="description" content="Enter your store URL. Stores that sell what you sell show up in about 20 seconds. 3-day free trial, then $99/month.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1cc4e8">
 <link rel="icon" href="assets/img/favicon-192.png">
@@ -13,7 +13,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&text=PRICIO.&display=swap" rel="stylesheet">
+<!-- the wide first picture is fetched early on wide screens only. A phone's first picture depends on the ad, so it is not named here. -->
+<link rel="preload" as="image" href="assets/img/competitors-wide.webp" media="(min-width: 40rem)">
 <link rel="stylesheet" href="assets/css/site.css">
+<!-- the ad table and the function that applies it: small, and needed before the first paint (see the call under the first screen) -->
+<script src="assets/js/variants.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -24,72 +28,96 @@
 
 <main id="main">
 
-  <!-- 1. Hero. The headline and the screens beside it change with ?ad= (see assets/js/variants.js). -->
+  <!-- 1. Hero. The headline, the line under it and the screens change with ?ad= (see assets/js/variants.js). -->
   <section class="hero">
     <h1 class="mega" data-variant-h1>Who else <br class="br-s">sells <br class="br-l">what <br class="br-s">you sell?</h1>
 
     <div class="hero__row">
       <div class="hero__act">
-        <p class="lead">Type your store’s address. They show up in about 20 seconds. Then Pricio checks their prices, ads and new products every day.</p>
+        <p class="lead" data-variant-lead>Pricio finds your competitors in about 20 seconds. Then it checks their prices, ads and new products every day.</p>
 
         <form class="ask" id="find-top" action="start.html" method="get" novalidate data-form="hero">
-          <label class="ask__label" for="store-top">Your store’s address <span>Nothing to install</span></label>
+          <label class="ask__label" for="store-top">Your store URL <span>Nothing to install</span></label>
           <div class="ask__row">
             <input id="store-top" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="yourstore.com" aria-describedby="store-top-error">
             <button class="btn" type="submit">Find my competitors</button>
           </div>
-          <p class="ask__error" id="store-top-error" role="alert">Type your store’s full address, like yourstore.com</p>
+          <p class="ask__error" id="store-top-error" role="alert">Type your store’s full URL, like yourstore.com</p>
         </form>
 
         <p class="terms"><strong>3-day free trial: $0 today, then $99/month. Cancel anytime.</strong></p>
       </div>
 
-      <figure class="stack" data-proof="found">
-        <picture>
-          <source media="(max-width: 39.99rem)" srcset="assets/img/competitors-phone.webp" width="440" height="456">
-          <img class="stack__table" src="assets/img/competitors-wide.webp" width="939" height="590" fetchpriority="high" alt="Pricio’s tracked competitors table. Seven rows: Shopify stores and Amazon sellers, each with its channel, matched listings, catalog size, new products and active ads.">
-        </picture>
-        <img class="stack__ad" src="assets/img/ad-winner.webp" width="384" height="522" alt="A competitor’s Meta ad for a leather crossbody bag, flagged Likely winner, running 83 days.">
-        <div class="stack__alert"><img src="assets/img/alert-out-of-stock.webp" width="1234" height="198" alt="A Pricio alert titled Out of stock: room to raise. Canvas Daypack 20L. A competitor is out of stock, you are at $58.00, and the button says Raise to $59.99."></div>
-        <figcaption>Three screens from the Pricio dashboard: the competitors it found, one of their ads, and an alert.</figcaption>
+      <!-- One figure for each set of screens. A wide screen shows three screens, one on top of the other.
+           A phone shows one or two modules of the product at full width, cut from the demo store. -->
+      <figure class="stack stack--alert-first" data-proof="found">
+        <img class="stack__table desk" src="assets/img/competitors-wide.webp" width="939" height="590" loading="lazy" alt="Pricio’s tracked competitors table. Seven rows: Shopify stores and Amazon sellers, each with its channel, matched listings, catalog size, new products and active ads.">
+        <img class="stack__ad desk" src="assets/img/ad-winner.webp" width="384" height="522" loading="lazy" alt="A competitor’s Meta ad for a leather crossbody bag, flagged Likely winner, running 83 days.">
+        <div class="stack__alert desk"><img src="assets/img/alert-out-of-stock.webp" width="1234" height="198" loading="lazy" alt="A Pricio alert titled Out of stock: room to raise. Canvas Daypack 20L. A competitor is out of stock, you are at $58.00, and the button says Raise to $59.99."></div>
+        <img class="stack__move phone" src="assets/img/alert-out-of-stock-phone.webp" width="1134" height="504" loading="lazy" alt="A Pricio alert titled Out of stock: room to raise. Ceramide Barrier Cream (50 ml). Dewhollow is out of stock, you are at $42.99, and the button says Raise to $51.99.">
+        <img class="stack__card phone" src="assets/img/competitor-dewhollow-phone.webp" width="1134" height="1802" loading="lazy" alt="One competitor Pricio found, as its card in the dashboard. Dewhollow, a Shopify store: 4 running ads, 1 new, 5 matched products. Three product photos. 12 products, 2 new. Prices and ads are both being watched.">
+        <p class="stack__note phone">From a demo store. Pricio suggests the price. You change it in your own store.</p>
+        <figcaption>Screens from the Pricio dashboard: the competitors it found, one of their ads, and an alert about one of them.</figcaption>
       </figure>
 
+      <!-- ?ad=ads -->
       <figure class="stack stack--ads" data-proof="ads" hidden>
-        <img src="assets/img/ad-winner.webp" width="384" height="522" alt="A competitor’s Meta ad for a leather crossbody bag, flagged Likely winner, running 83 days.">
-        <img src="assets/img/ad-2.webp" width="355" height="427" loading="lazy" alt="A competitor’s Meta ad for a leather crossbody backpack with 27% off. Active, new, running 8 days.">
-        <img src="assets/img/ad-3.webp" width="355" height="427" loading="lazy" alt="A competitor’s Meta ad for a black crossbody bag with 27% off. Active, new, running 19 days.">
-        <figcaption>Three Meta ads from one competitor, as Pricio shows them. Ads running 60+ days are flagged as likely winners.</figcaption>
+        <img class="desk" src="assets/img/ad-winner.webp" width="384" height="522" loading="lazy" alt="A competitor’s Meta ad for a leather crossbody bag, flagged Likely winner, running 83 days.">
+        <img class="desk" src="assets/img/ad-2.webp" width="355" height="427" loading="lazy" alt="A competitor’s Meta ad for a leather crossbody backpack with 27% off. Active, new, running 8 days.">
+        <img class="desk" src="assets/img/ad-3.webp" width="355" height="427" loading="lazy" alt="A competitor’s Meta ad for a black crossbody bag with 27% off. Active, new, running 19 days.">
+        <img class="stack__card phone" src="assets/img/ad-phone-1.webp" width="810" height="1167" loading="lazy" alt="A Meta image ad from Dewhollow for a vitamin C serum. Active, likely winner, running 96 days. Angle: before and after. Offer: money back in 14 days.">
+        <img class="stack__move phone" src="assets/img/ads-whats-working-phone.webp" width="1134" height="756" loading="lazy" alt="Pricio’s panel What’s working for them, from their ads that have run 60+ days. Winning angle: problem and solution, before and after. Offer: free shipping over $40, money back in 14 days. Hook they open with: “Your barrier is not broken forever”.">
+        <p class="stack__note phone">From a demo store. Ads running 60+ days are flagged as likely winners.</p>
+        <figcaption>Meta ads from one competitor, as Pricio shows them. Ads running 60+ days are flagged as likely winners.</figcaption>
       </figure>
 
-      <figure class="stack stack--alerts" data-proof="alerts" hidden>
-        <img class="stack__table stack__base" src="assets/img/competitors-wide.webp" width="939" height="590" loading="lazy" alt="Pricio’s tracked competitors table. Seven rows: Shopify stores and Amazon sellers, each with its channel, matched listings, catalog size, new products and active ads.">
-        <img class="stack__ad stack__list" src="assets/img/notifications.webp" width="392" height="486" alt="Four Pricio notifications: a competitor out of stock, a weekly summary of one stock-out and one price cut, a conversion rate change, and an ad check for nine competitors.">
-        <div class="stack__alert"><img src="assets/img/alert-out-of-stock.webp" width="1234" height="198" loading="lazy" alt="A Pricio alert titled Out of stock: room to raise. Canvas Daypack 20L. A competitor is out of stock, you are at $58.00, and the button says Raise to $59.99."></div>
-        <figcaption>Three screens from the Pricio dashboard: the competitors it found, the notification list, and an alert.</figcaption>
+      <!-- ?ad=stock -->
+      <figure class="stack stack--alerts stack--alert-first" data-proof="stock" hidden>
+        <img class="stack__table stack__base desk" src="assets/img/competitors-wide.webp" width="939" height="590" loading="lazy" alt="Pricio’s tracked competitors table. Seven rows: Shopify stores and Amazon sellers, each with its channel, matched listings, catalog size, new products and active ads.">
+        <img class="stack__ad stack__list desk" src="assets/img/notifications.webp" width="392" height="486" loading="lazy" alt="Four Pricio notifications: a competitor out of stock, a weekly summary of one stock-out and one price cut, a conversion rate change, and an ad check for nine competitors.">
+        <div class="stack__alert desk"><img src="assets/img/alert-out-of-stock.webp" width="1234" height="198" loading="lazy" alt="A Pricio alert titled Out of stock: room to raise. Canvas Daypack 20L. A competitor is out of stock, you are at $58.00, and the button says Raise to $59.99."></div>
+        <img class="stack__move phone" src="assets/img/alert-out-of-stock-phone.webp" width="1134" height="504" loading="lazy" alt="A Pricio alert titled Out of stock: room to raise. Ceramide Barrier Cream (50 ml). Dewhollow is out of stock, you are at $42.99, and the button says Raise to $51.99.">
+        <img class="stack__card phone" src="assets/img/competitor-dewhollow-phone.webp" width="1134" height="1802" loading="lazy" alt="One competitor Pricio found, as its card in the dashboard. Dewhollow, a Shopify store: 4 running ads, 1 new, 5 matched products. Three product photos. 12 products, 2 new. Prices and ads are both being watched.">
+        <p class="stack__note phone">From a demo store. Pricio suggests the price. You change it in your own store.</p>
+        <figcaption>Screens from the Pricio dashboard: an alert about a competitor that sold out, and that competitor.</figcaption>
+      </figure>
+
+      <!-- ?ad=price and ?ad=lp5 -->
+      <figure class="stack stack--alerts stack--prices" data-proof="prices" hidden>
+        <img class="stack__table stack__base desk" src="assets/img/competitors-wide.webp" width="939" height="590" loading="lazy" alt="Pricio’s tracked competitors table. Seven rows: Shopify stores and Amazon sellers, each with its channel, matched listings, catalog size, new products and active ads.">
+        <img class="stack__ad stack__list desk" src="assets/img/notifications.webp" width="392" height="486" loading="lazy" alt="Four Pricio notifications: a competitor out of stock, a weekly summary of one stock-out and one price cut, a conversion rate change, and an ad check for nine competitors.">
+        <div class="stack__alert desk"><img src="assets/img/alert-out-of-stock.webp" width="1234" height="198" loading="lazy" alt="A Pricio alert titled Out of stock: room to raise. Canvas Daypack 20L. A competitor is out of stock, you are at $58.00, and the button says Raise to $59.99."></div>
+        <img class="stack__card phone" src="assets/img/alert-price-cut-phone.webp" width="1134" height="552" loading="lazy" alt="A Pricio alert titled Price cuts. Hyaluronic Acid Hydrating Serum (30 ml). Clarewell Skin cut from $33.99 to $27.99, down 17.7%. You are at $32.99. The button says Lower to $27.99.">
+        <img class="stack__move phone" src="assets/img/prices-next-to-yours-phone.webp" width="1134" height="702" loading="lazy" alt="Pricio’s panel Their prices next to yours, for one competitor: 4 matched products in stock with a price. Dewhollow is cheaper on 1, the price is the same on 1, and you are cheaper on 2.">
+        <p class="stack__note phone">From a demo store. Pricio suggests the price. You change it in your own store.</p>
+        <figcaption>Screens from the Pricio dashboard: an alert about a price cut, and where your prices sit next to one competitor’s.</figcaption>
       </figure>
     </div>
   </section>
+  <!-- ?ad=KEY: the ad's own headline, line and screens go in now, before the browser paints the first screen -->
+  <script>window.PRICIO_APPLY_VARIANT && window.PRICIO_APPLY_VARIANT();</script>
+
 
   <!-- 2. How it works -->
   <section class="band band--after-hero" id="how">
     <div class="wrap">
-      <h2 class="h2 h2--wide">From your store’s address to your competitors in a minute</h2>
+      <h2 class="h2 h2--wide">What happens next</h2>
       <ol class="steps">
         <li>
-          <h3 class="h3">Enter your store</h3>
-          <p>Type your store’s address. There is no app to add: Pricio reads your public product pages.</p>
+          <h3 class="h3">Enter your store URL</h3>
+          <p>No app to install. Pricio reads your public product pages and never changes anything in your store.</p>
         </li>
         <li>
           <h3 class="h3">We find your competitors</h3>
-          <p>Stores that sell what you sell show up in about 20 seconds, each checked to be a real store.</p>
+          <p>Stores that sell what you sell show up in about 20 seconds. Each one is checked to be a real store.</p>
         </li>
         <li>
           <h3 class="h3">Start your free trial</h3>
-          <p>Add a card in Stripe’s secure checkout. $0 today, $99/month after 3 days, cancel anytime.</p>
+          <p>Add a card in Stripe checkout. $0 today, then $99/month after 3 days. Cancel anytime.</p>
         </li>
         <li>
-          <h3 class="h3">Watch them every day</h3>
-          <p>Their prices, ads and new products are checked every day and wait in your dashboard.</p>
+          <h3 class="h3">We watch them every day</h3>
+          <p>Pricio checks their prices, ads and new products every day, and tells you when one of them changes.</p>
         </li>
       </ol>
     </div>
@@ -99,21 +127,30 @@
   <section class="band band--navy">
     <div class="wrap">
       <div class="head">
-        <h2 class="h2 voice">Hear about every move, <b>with the move to make.</b></h2>
+        <h2 class="h2 voice">Know what changed, <b>and what to do about it.</b></h2>
         <div class="head__side">
-          <p class="lead">When a competitor runs out of stock, changes a price or pushes a new ad, Pricio tells you and suggests what to do about it.</p>
+          <p class="lead">When a competitor sells out, changes a price or starts a new ad, Pricio tells you. If your price should move, it suggests the new one.</p>
         </div>
       </div>
 
       <div class="feed">
-        <ul class="moves">
+        <ul class="moves desk">
           <li><p>PawNest is out of stock on Cat Tunnel Donut Bed. <b>Raise to $42.90 while they restock.</b></p></li>
           <li><p>Kittyhaus dropped to $16.49 on Silvervine Dental Sticks, 13% under you.</p></li>
           <li><p>Amazon seller raised to $29.99 on Canvas Daypack. <b>You have room to move up.</b></p></li>
           <li><p>Groomly launched 3 new ads for a slicker brush like yours.</p></li>
         </ul>
-        <div class="feed__side">
-          <figure class="card"><img src="assets/img/notifications.webp" width="392" height="486" loading="lazy" alt="Four Pricio notifications: a competitor out of stock, a weekly summary of one stock-out and one price cut, a conversion rate change, and an ad check for nine competitors."></figure>
+        <!-- a phone: three alerts as the product shows them, each with its move -->
+        <!-- no picture twice on one page: when the first screen already shows the price-cut alert (the "prices" screens),
+             the list starts with the out-of-stock alert instead. The stylesheet does the swap from <html data-screens>. -->
+        <div class="alerts phone">
+          <img data-when="prices" src="assets/img/alert-out-of-stock-phone.webp" width="1134" height="504" loading="lazy" alt="A Pricio alert titled Out of stock: room to raise. Ceramide Barrier Cream (50 ml). Dewhollow is out of stock, you are at $42.99, and the button says Raise to $51.99.">
+          <img data-unless="prices" src="assets/img/alert-price-cut-phone.webp" width="1134" height="552" loading="lazy" alt="A Pricio alert titled Price cuts. Hyaluronic Acid Hydrating Serum (30 ml). Clarewell Skin cut from $33.99 to $27.99, down 17.7%. You are at $32.99. The button says Lower to $27.99.">
+          <img src="assets/img/alert-new-ads-phone.webp" width="1134" height="744" loading="lazy" alt="A Pricio alert titled New ads. Petalmere launched 1 new ad, “3 mistakes that dry out your skin”. Dewhollow launched 1 new ad, “New: retinol for beginners”. Each has a link, Open this ad.">
+          <img src="assets/img/alert-price-raise-phone.webp" width="1134" height="552" loading="lazy" alt="A Pricio alert titled Price increases. Overnight Lip Mask (20 g). Petalmere raised from $18.99 to $21.99, up 15.8%. You are at $18.99. The button says Raise to $21.99.">
+        </div>
+        <div class="feed__side desk">
+          <figure class="card desk"><img src="assets/img/notifications.webp" width="392" height="486" loading="lazy" alt="Four Pricio notifications: a competitor out of stock, a weekly summary of one stock-out and one price cut, a conversion rate change, and an ad check for nine competitors."></figure>
           <ul class="plain">
             <li>Out of stock, back in stock, price drops and price raises</li>
             <li>New ads, and the same ad running for days</li>
@@ -121,7 +158,7 @@
           </ul>
         </div>
       </div>
-      <p class="note">The four lines are examples of alerts, and their store names are sample data. The picture is the notification list of a demo store.</p>
+      <p class="note"><span class="desk">The four lines are examples of alerts, and their store names are sample data. The picture is the notification list of a demo store.</span><span class="phone">These alerts are from a demo store.</span> Pricio suggests the price. You change it in your own store.</p>
     </div>
   </section>
 
@@ -129,22 +166,27 @@
   <section class="band band--sky">
     <div class="wrap">
       <div class="head">
-        <h2 class="h2">See the ads that are working for them</h2>
+        <h2 class="h2">See the ads they keep running</h2>
         <div class="head__side">
-          <p class="lead">Pricio reads the Meta Ad Library for every competitor and keeps the ads that sell products like yours, so you know what to test next.</p>
+          <p class="lead">Pricio checks the Meta Ad Library for each competitor every day and keeps the ads for products like yours, so you know what to test next.</p>
           <ul class="plain">
             <li>Ads running 60+ days are flagged as likely winners</li>
-            <li>New launches and long runs show up the day they happen</li>
+            <li>New ads are flagged, and every ad shows how many days it has run</li>
           </ul>
-          <p class="note">No store yet? <a class="link" href="start.html?live=no" data-track="ads_no_store">Browse winning ads for ideas</a></p>
         </div>
       </div>
     </div>
-    <div class="reel" role="group" aria-label="Four Meta ads from one competitor, as Pricio shows them" tabindex="0">
+    <div class="reel desk" role="group" aria-label="Four Meta ads from one competitor, as Pricio shows them" tabindex="0">
       <img class="card" src="assets/img/ad-winner.webp" width="384" height="522" loading="lazy" alt="A Meta ad for a leather crossbody bag. Likely winner, running 83 days. Angle: leather bag with USB charging. Offer: 27% off.">
       <img class="card" src="assets/img/ad-1.webp" width="354" height="427" loading="lazy" alt="A Meta ad for a canvas and leather backpack. Active, new, running 6 days.">
       <img class="card" src="assets/img/ad-2.webp" width="355" height="427" loading="lazy" alt="A Meta ad for a leather crossbody backpack with 27% off. Active, new, running 8 days.">
       <img class="card" src="assets/img/ad-3.webp" width="355" height="427" loading="lazy" alt="A Meta ad for a black crossbody bag with 27% off. Active, new, running 19 days.">
+    </div>
+    <div class="reel reel--ads phone" role="group" aria-label="Four Meta ads from one competitor, as Pricio shows them" tabindex="0">
+      <img class="card" src="assets/img/ad-phone-1.webp" width="810" height="1167" loading="lazy" alt="A Meta image ad from Dewhollow for a vitamin C serum. Active, likely winner, running 96 days. Angle: before and after. Offer: money back in 14 days.">
+      <img class="card" src="assets/img/ad-phone-2.webp" width="810" height="1167" loading="lazy" alt="A Meta image ad from Dewhollow for a barrier cream. Active, likely winner, running 63 days. Angle: problem and solution. Offer: free shipping over $40.">
+      <img class="card" src="assets/img/ad-phone-3.webp" width="810" height="1167" loading="lazy" alt="A Meta image ad from Dewhollow for a sunscreen. Active, testing, running 31 days. Angle: demo on many skin tones. Offer: buy 2, save 15%.">
+      <img class="card" src="assets/img/ad-phone-4.webp" width="810" height="1167" loading="lazy" alt="A Meta image ad from Dewhollow for a night serum. Active, new, running 4 days. Angle: new launch. Offer: 20% off for the first 500 orders.">
     </div>
   </section>
 
@@ -161,17 +203,17 @@
         <div>
           <h3 class="h3">What you pay, and when</h3>
           <ol class="bill">
-            <li><b>Today</b><span>You add a card in Stripe’s secure checkout and pay $0.</span></li>
+            <li><b>Today</b><span>You add a card in Stripe checkout and pay $0.</span></li>
             <li><b>After 3 days</b><span>The first charge of $99. Then $99 each month.</span></li>
             <li><b>If you cancel</b><span>Cancel from the Subscription page. Cancel during the trial and you are never charged.</span></li>
           </ol>
         </div>
         <div>
-          <h3 class="h3">What is in Pricio Pro</h3>
+          <h3 class="h3">What is included</h3>
           <ul class="plain">
             <li>Competitors found on Amazon and in rival Shopify stores</li>
             <li>Competitor Meta ads, with likely winners flagged</li>
-            <li>Explorer of shops that run Meta ads, with saved folders</li>
+            <li>Explorer: search Shopify stores that run Meta ads and save them in folders</li>
             <li>Alerts for price changes, stock outs and new ads</li>
             <li>Hourly, daily or weekly competitor checks</li>
           </ul>
@@ -185,7 +227,6 @@
     <div class="wrap duo duo--faq">
       <div class="duo__text">
         <h2 class="h2">Questions merchants ask</h2>
-        <p class="lead">The short answers.</p>
       </div>
       <div class="faq">
         <details>
@@ -213,12 +254,12 @@
     <h2 class="mega">Your competitors. <br>In plain sight.</h2>
     <div class="closing__act">
       <form class="ask" id="find-end" action="start.html" method="get" novalidate data-form="closing">
-        <label class="ask__label" for="store-end">Your store’s address <span>Nothing to install</span></label>
+        <label class="ask__label" for="store-end">Your store URL <span>Nothing to install</span></label>
         <div class="ask__row">
           <input id="store-end" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="yourstore.com" aria-describedby="store-end-error">
           <button class="btn" type="submit">Find my competitors</button>
         </div>
-        <p class="ask__error" id="store-end-error" role="alert">Type your store’s full address, like yourstore.com</p>
+        <p class="ask__error" id="store-end-error" role="alert">Type your store’s full URL, like yourstore.com</p>
       </form>
       <p class="terms"><strong>3-day free trial: $0 today, then $99/month. Cancel anytime.</strong></p>
     </div>
@@ -232,15 +273,14 @@
     <li><a href="legal.html">Privacy</a></li>
     <li><a href="legal.html">Terms</a></li>
   </ul>
-  <p>© 2026 Pricio. Competitive pricing for Shopify.</p>
+  <p>© 2026 Pricio. Competitor prices, ads and alerts for Shopify.</p>
 </footer>
 <div class="stick">
   <a class="logo" href="lp.html" aria-label="Pricio"><img src="assets/img/pricio-mark-128.png" width="32" height="32" alt=""><span>PRICIO<i>.</i></span></a>
   <p>3-day free trial: $0 today, then $99/month.</p>
-  <a class="btn" href="#find-top" data-focus data-track="sticky">Find my competitors</a>
+  <a class="btn" href="#find-top" data-focus="nearest" data-track="sticky">Find my competitors</a>
 </div>
 
-<script src="assets/js/variants.js"></script>
 <script src="assets/js/site.js"></script>
 <script>
 /* preview only: a sandboxed frame does not submit forms, so the address goes to the next page as a plain link */

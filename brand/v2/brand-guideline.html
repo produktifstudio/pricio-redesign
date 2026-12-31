@@ -268,9 +268,9 @@
         </table>
       </div>
       <div class="spec">
-        <div><p class="h2">See the ads that are working for them</p><small>Heading</small></div>
+        <div><p class="h2">See the ads they keep running</p><small>Heading</small></div>
         <div><p class="h3">We find your competitors</p><small>Small heading</small></div>
-        <div><p class="lead">Type your store’s address. They show up in about 20 seconds. Then Pricio checks their prices, ads and new products every day.</p><small>Lead</small></div>
+        <div><p class="lead">Pricio finds your competitors in about 20 seconds. Then it checks their prices, ads and new products every day.</p><small>Lead</small></div>
         <div><p>Only what anyone can see on your store’s public pages: products, prices and stock. Pricio has no access to your store’s admin, orders or customers.</p><small>Body</small></div>
         <div><p class="g-num">1 2 3 4</p><small>Step numerals. Numbers mark an order and nothing else</small></div>
       </div>
@@ -342,7 +342,7 @@
     <div class="g-body">
       <p>This part is Pricio’s own. The product has a module called “Out of stock: room to raise”. It tells you what a competitor did, then what you can do. The brand writes the same way and shows it with colour: their move in white, your move in sky. On navy only.</p>
       <div class="tile tile--navy">
-        <p class="h2 voice">Hear about every move, <b>with the move to make.</b></p>
+        <p class="h2 voice">Know what changed, <b>and what to do about it.</b></p>
       </div>
       <div class="tile tile--navy">
         <ul class="moves">
@@ -386,10 +386,10 @@
       <div class="tile tile--sky">
         <div class="states">
           <div><small>Empty. The label says what to type, the example shows the format.</small>
-            <form class="ask" onsubmit="return false"><label class="ask__label" for="g1">Your store’s address <span>Nothing to install</span></label><div class="ask__row"><input id="g1" type="text" inputmode="url" placeholder="yourstore.com" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" type="submit">Find my competitors</button></div></form>
+            <form class="ask" onsubmit="return false"><label class="ask__label" for="g1">Your store URL <span>Nothing to install</span></label><div class="ask__row"><input id="g1" type="text" inputmode="url" placeholder="yourstore.com" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" type="submit">Find my competitors</button></div></form>
             <p class="terms"><strong>3-day free trial: $0 today, then $99/month. Cancel anytime.</strong></p></div>
           <div><small>Not an address. The message is ink on a white slip with a red edge, because red text is too weak on sky.</small>
-            <form class="ask is-invalid" onsubmit="return false"><label class="ask__label" for="g2">Your store’s address <span>Nothing to install</span></label><div class="ask__row"><input id="g2" type="text" value="my store" aria-invalid="true" aria-describedby="g2-error"><button class="btn" type="submit">Find my competitors</button></div><p class="ask__error" id="g2-error">Type your store’s full address, like yourstore.com</p></form></div>
+            <form class="ask is-invalid" onsubmit="return false"><label class="ask__label" for="g2">Your store URL <span>Nothing to install</span></label><div class="ask__row"><input id="g2" type="text" value="my store" aria-invalid="true" aria-describedby="g2-error"><button class="btn" type="submit">Find my competitors</button></div><p class="ask__error" id="g2-error">Type your store’s full URL, like yourstore.com</p></form></div>
         </div>
       </div>
       <ul>
@@ -427,7 +427,7 @@
       <h3 class="h3">Steps and a list of questions</h3>
       <div class="tile tile--paper">
         <ol class="steps">
-          <li><h4 class="h3">Enter your store</h4><p>Type your store’s address. There is no app to add.</p></li>
+          <li><h4 class="h3">Enter your store URL</h4><p>No app to install. Pricio reads your public product pages.</p></li>
           <li><h4 class="h3">We find your competitors</h4><p>Stores that sell what you sell show up in about 20 seconds.</p></li>
         </ol>
         <div class="faq">
@@ -453,6 +453,12 @@
       <div class="tile tile--sky">
         <figure class="card"><img src="../../site-v2/assets/img/competitors-wide.webp" width="939" height="590" alt="Pricio’s tracked competitors table, on a white card."></figure>
       </div>
+      <div class="tile tile--sky">
+        <figure style="display:grid;max-width:23.625rem;margin:0 auto">
+          <img src="../../site-v2/assets/img/alert-out-of-stock-phone.webp" width="1134" height="504" loading="lazy" alt="On a phone: an alert from the demo store at the full width of the column. Out of stock, room to raise." style="position:relative;z-index:1;width:100%;height:auto;margin-bottom:-0.5rem;border-radius:1.25rem;background:#fff;box-shadow:0 1px 2px rgba(12,31,52,.1),0 18px 36px -20px rgba(12,31,52,.4)">
+          <img src="../../site-v2/assets/img/competitor-dewhollow-phone.webp" width="1134" height="1802" loading="lazy" alt="The competitor that alert is about, as its card, docked under the alert." style="width:100%;height:auto;border-radius:1.25rem;background:#fff;box-shadow:0 1px 2px rgba(12,31,52,.1),0 18px 36px -20px rgba(12,31,52,.4)">
+        </figure>
+      </div>
       <div class="pair">
         <div>
           <h3 class="h3">How a screen is shown</h3>
@@ -461,6 +467,8 @@
             <li>One module at a time. Not a whole dashboard scaled down.</li>
             <li>Cut just inside the module’s own border, so the site adds no second frame.</li>
             <li>Screens may overlap, as on the first screen: the list, one of their ads, an alert. Each one stays readable.</li>
+            <li>On a phone, one module fills the column and a second may sit under it, 8px over its edge. Nothing covers a line of text. The wide list is not shown there: one competitor’s card is.</li>
+            <li>On a phone, the module a visitor can act on goes first, because its top is what shows above the fold: the alert, then the competitor it is about.</li>
             <li>A list may run off the right edge. It never runs off the left.</li>
             <li>The sentence that carries the point is never cut.</li>
             <li>Flat. No tilt, no browser frame, no phone or laptop around it.</li>
@@ -474,13 +482,14 @@
             <li>In DevTools, set the device pixel ratio to 2.</li>
             <li>Right-click the module’s node, Capture node screenshot. One file per module.</li>
             <li>Trim to just inside the border. Export WebP at quality 90. Keep the PNG master.</li>
+            <li>For a phone, capture the app at a phone’s width (412px) and three times the size, so the words in the picture are as sharp as the page’s own.</li>
             <li>Name it for what it shows: <code>alert-out-of-stock.webp</code>, not <code>screenshot-3.webp</code>.</li>
             <li>Write the alt text as what the screen says, including the numbers.</li>
           </ol>
         </div>
       </div>
       <ul>
-        <li>Demo store only. The screens in this draft come from Pricio’s live marketing images. They name real stores and are not sharp on a high-density display. Replace them with demo-store captures at twice the size before launch.</li>
+        <li>Demo store only. The phone pictures in this draft are demo-store captures at three times their size, one product story in all of them. The pictures for wide screens still come from Pricio’s live marketing images: they name real stores and are not sharp on a high-density display. Replace them with demo-store captures before launch.</li>
         <li>Never a customer’s data, a customer’s store or a person’s name.</li>
         <li>Under every example that uses sample names, say so: “These store names are sample data.”</li>
       </ul>
@@ -548,6 +557,9 @@
             <tr><th>Traffic rank, such as Top 100K</th><td>Their traffic, their revenue, exact sales</td><td>Google publishes groups, not visitor numbers. Sales are estimates</td></tr>
             <tr><th>Competitor prices, ads and alerts for Shopify</th><td>Leading, best, only, #1, all-in-one platform</td><td>Rankings cannot be checked</td></tr>
             <tr><th>Reads your public product pages</th><td>Connects to your store, syncs your catalogue</td><td>Nothing is installed</td></tr>
+            <tr><th>Your store URL</th><td>Your store’s address, your domain, your website</td><td>One name for what goes in the field. “Address” can read as a street address</td></tr>
+            <tr><th>Their running Meta ads</th><td>Every ad they run, all their ads</td><td>Ads come from Meta’s Ad Library. Other networks are not read</td></tr>
+            <tr><th>Pricio tells you</th><td>Real-time alerts, the moment it happens</td><td>Checks run on a schedule: hourly, daily or weekly</td></tr>
           </tbody>
         </table>
       </div>
@@ -557,7 +569,7 @@
           <thead><tr><th>Number</th><th>The live sentence</th></tr></thead>
           <tbody>
             <tr><th>3 days, $0, $99/month</th><td>“3-day free trial: $0 today, then $99/month. Cancel anytime.”</td></tr>
-            <tr><th>About 20 seconds</th><td>“Stores that sell what you sell show up in about 20 seconds, each checked to be a real store.”</td></tr>
+            <tr><th>About 20 seconds</th><td>“Stores that sell what you sell show up in about 20 seconds, each checked to be a real store.” The number stays with finding stores. It is not said of Amazon listings or of price matching</td></tr>
             <tr><th>Every day</th><td>“Their prices, ads and new products are checked every day and wait in your dashboard.”</td></tr>
             <tr><th>60+ days</th><td>“Ads running 60+ days are flagged as likely winners”</td></tr>
             <tr><th>Up to 600 ads</th><td>“Competitor ads come from Meta’s public Ad Library, up to 600 running ads per Page, read daily.”</td></tr>

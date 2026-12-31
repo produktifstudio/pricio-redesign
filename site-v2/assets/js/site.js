@@ -2,11 +2,13 @@
    No dependencies. Without it the pages still work as plain links and a plain GET form.
 
    1. The store field: cleans the address, checks it, then goes to start.html?url=
-   2. The sticky bar: shows after the first field has scrolled away, hides near the last one
+   2. The sticky bar: shows after the first field has scrolled away, and stays away while a field,
+      another "Find my competitors" button or the footer is on screen
    3. Tracking hooks: pushes named events to window.dataLayer (never the store address)
-   4. Ad variants on lp.html: swaps the headline and the proof for ?ad=KEY (assets/js/variants.js)
+   4. Ad variants on lp.html: the swap for ?ad=KEY lives in assets/js/variants.js and runs before the first paint
    5. The steps of start.html
-   6. ?still in the address switches the sticky bar off, for full-page screenshots */
+   6. ?still in the address switches the sticky bar off, for full-page screenshots
+   7. Lists marked data-fold start open and are folded on a phone */
 (function () {
   var doc = document.documentElement;
   var query = new URLSearchParams(location.search);
@@ -52,17 +54,29 @@
     input.addEventListener('input', function () {
       form.classList.remove('is-invalid');
       input.removeAttribute('aria-invalid');
+      /* a page has the field twice: what is typed in one is kept in the other */
+      forms.forEach(function (other) { if (other !== form) other.querySelector('input').value = input.value; });
     });
   });
 
-  /* links marked data-focus scroll to a field and put the cursor in it */
+  /* links marked data-focus scroll to a field and put the cursor in it.
+     data-focus="nearest" (the sticky bar) goes to whichever field is closer, so nobody is sent a whole page back. */
+  function nearestForm() {
+    var middle = innerHeight / 2;
+    return forms.slice().sort(function (a, b) {
+      var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      return Math.abs(ra.top + ra.height / 2 - middle) - Math.abs(rb.top + rb.height / 2 - middle);
+    })[0];
+  }
   all('[data-focus]').forEach(function (link) {
     link.addEventListener('click', function (event) {
-      var form = document.querySelector(link.getAttribute('href'));
+      var form = link.getAttribute('data-focus') === 'nearest' && forms.length ? nearestForm() : document.querySelector(link.getAttribute('href'));
       if (!form) return;
       event.preventDefault();
       var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      form.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+      /* on a phone the field goes to the top of the screen, clear of the keyboard that opens next */
+      var phone = matchMedia('(max-width: 39.99rem)').matches;
+      form.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: phone ? 'start' : 'center' });
       var input = form.querySelector('input');
       if (input) input.focus({ preventScroll: true });
       track('cta_click', { place: link.getAttribute('data-track') || 'link' });
@@ -76,13 +90,15 @@
   var bar = document.querySelector('.stick');
   if (bar && forms.length) {
     var first = forms[0];
-    var last = forms[forms.length - 1];
+    /* one way to act on screen at a time: the bar stays away while any of these can be seen */
+    var quiet = forms.concat(all('main [data-focus]'), all('.foot'));
     var typing = false;
+    var onScreen = function (el) {
+      var box = el.getBoundingClientRect();
+      return box.height > 0 && box.top < innerHeight && box.bottom > 0;
+    };
     var update = function () {
-      var a = first.getBoundingClientRect();
-      var b = last.getBoundingClientRect();
-      var lastOnScreen = last !== first && b.top < innerHeight && b.bottom > 0;
-      bar.classList.toggle('is-on', a.bottom < 0 && !lastOnScreen && !typing);
+      bar.classList.toggle('is-on', first.getBoundingClientRect().bottom < 0 && !typing && !quiet.some(onScreen));
     };
     addEventListener('scroll', update, { passive: true });
     addEventListener('resize', update);
@@ -92,28 +108,9 @@
   }
 
   /* ---- 4. ad variants ---- */
-  var headline = document.querySelector('[data-variant-h1]');
-  var variants = window.PRICIO_VARIANTS || {};
-  var key = query.get('ad');
-  if (headline && key && Object.prototype.hasOwnProperty.call(variants, key)) {
-    var variant = variants[key];
-    var text = variant.h1.replace(/\s+/g, ' ');
-    var longestWord = Math.max.apply(null, text.split(' ').map(function (word) { return word.length; }));
-    /* The headline is set as large as its length and its longest word allow, and finds its own line breaks.
-       A phone has less room than a laptop, so a middling headline is small on a phone and medium on a laptop.
-       A variant can set its own size with size: "m" or "s". */
-    var size = variant.size ? 'mega--' + variant.size
-      : text.length <= 30 && longestWord <= 9 ? 'mega--auto'
-      : text.length <= 34 && longestWord <= 12 ? 'mega--m' : 'mega--s';
-    headline.classList.add(size);
-    if (size === 'mega--s' && !variant.size && text.length <= 42 && longestWord <= 14) headline.classList.add('mega--wide-m');
-    headline.textContent = text;
-    /* the screens beside the field: the set the variant names, or the default set when it names none or one that is not on the page */
-    var sets = all('[data-proof]');
-    var wanted = sets.some(function (el) { return el.getAttribute('data-proof') === variant.proof; }) ? variant.proof : 'found';
-    sets.forEach(function (el) { el.hidden = el.getAttribute('data-proof') !== wanted; });
-    track('variant_view', { ad: key });
-  }
+  /* lp.html sets the ad's headline, line and screens itself, right after its first screen (assets/js/variants.js).
+     This call only covers a page that forgot to: a second call does nothing. */
+  if (window.PRICIO_APPLY_VARIANT) window.PRICIO_APPLY_VARIANT();
 
   /* ---- 5. the steps of start.html ---- */
   var start = document.querySelector('[data-start]');
@@ -144,5 +141,11 @@
     all('[data-handoff]', start).forEach(function (button) {
       button.addEventListener('click', function () { handOff(''); });
     });
+  }
+
+  /* ---- 7. lists that fold on a phone ---- */
+  /* In the markup they are open, so a wide screen and a browser without script show everything. */
+  if (matchMedia('(max-width: 39.99rem)').matches) {
+    all('details[data-fold]').forEach(function (list) { list.open = false; });
   }
 })();

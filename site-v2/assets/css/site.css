@@ -6,7 +6,8 @@
    1. Tokens          5. Hero              9. Bands and their parts
    2. Base            6. The store field  10. Pricing, questions, closing
    3. Type            7. Buttons          11. Footer and sticky bar
-   4. Header          8. Cards            12. Ad landing page   13. Inner pages   14. Motion and print   */
+   4. Header          8. Cards            12. Ad landing page   13. Inner pages
+   14. Phones: what changes under 40rem   15. Motion and print   */
 
 /* ---------- 1. Tokens ---------- */
 :root {
@@ -37,11 +38,13 @@
   --shadow: 0 1px 2px rgba(12, 31, 52, 0.08), 0 30px 60px -22px rgba(12, 31, 52, 0.42);
   --shadow-soft: 0 1px 2px rgba(12, 31, 52, 0.06), 0 18px 40px -20px rgba(12, 31, 52, 0.22);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  color-scheme: only light;   /* the pages have one look: a phone in dark mode must not restyle the field */
 }
 
 /* ---------- 2. Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-tap-highlight-color: rgba(12, 31, 52, 0.1); }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
   font: 400 1.0625rem/1.55 var(--font);
@@ -76,7 +79,7 @@ a { color: inherit; }
 .h2--wide { max-width: 18ch; }
 .h3 { font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; font-size: 1.3125rem; }
 .lead { font-size: clamp(1.125rem, 1.5vw, 1.3125rem); line-height: 1.45; font-weight: 500; text-wrap: pretty; }
-.note { font-size: 0.875rem; line-height: 1.5; color: var(--ink-2); }
+.note { font-size: 0.875rem; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
 .link { color: var(--teal-ink); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 .link:hover { color: var(--ink); }
 
@@ -185,7 +188,7 @@ a { color: inherit; }
 .head__side { display: grid; gap: 1.25rem; align-content: start; }
 
 .plain { display: grid; gap: 0.625rem; }
-.plain li { position: relative; padding-left: 1.5rem; font-weight: 500; }
+.plain li { position: relative; padding-left: 1.5rem; font-weight: 500; text-wrap: pretty; }
 .plain li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 0.625rem; height: 0.625rem; border-radius: 0.1875rem; background: var(--teal); }
 .band--navy .plain li::before { background: var(--sky); }
 .band--sky .plain li::before { background: var(--ink); }
@@ -197,7 +200,8 @@ a { color: inherit; }
   content: counter(step); grid-row: span 2;
   font-weight: 900; font-size: 5rem; line-height: 0.8; letter-spacing: -0.06em; color: var(--teal);
 }
-.steps p { margin-top: 0.375rem; color: var(--ink-2); }
+.steps p { margin-top: 0.375rem; color: var(--ink-2); text-wrap: pretty; }
+.steps .h3 { text-wrap: balance; }
 
 /* the list they are found in, and one competitor's shelf */
 .found { display: grid; gap: 2rem; }
@@ -245,7 +249,9 @@ a { color: inherit; }
 /* where the numbers come from */
 .sources { display: grid; gap: 2rem 2.5rem; }
 .sources dt { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; }
-.sources dd { margin-top: 0.375rem; color: var(--ink-2); }
+.sources dd { margin-top: 0.375rem; color: var(--ink-2); text-wrap: pretty; }
+/* the list sits in a <details> that only a phone folds (site.js): on a wide screen it is always open and has no handle */
+.fold > summary { display: none; }
 
 /* against doing it yourself */
 .vs { margin-top: clamp(2rem, 4vw, 3.5rem); overflow-x: auto; margin-inline: calc(var(--edge) * -1); padding-inline: var(--edge); }
@@ -285,7 +291,7 @@ a { color: inherit; }
 .bill { display: grid; }
 .bill li { display: grid; gap: 0.125rem; padding-block: 0.875rem; border-top: 2px solid rgba(255, 255, 255, 0.16); }
 .bill b { font-weight: 700; color: var(--sky); }
-.bill span { color: var(--navy-2); }
+.bill span { color: var(--navy-2); text-wrap: pretty; }
 
 .faq details { border-top: 2px solid var(--ink); }
 .faq details:last-child { border-bottom: 2px solid var(--ink); }
@@ -293,6 +299,7 @@ a { color: inherit; }
   display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
   padding-block: 1.25rem; cursor: pointer; list-style: none;
   font-weight: 700; font-size: clamp(1.125rem, 1.6vw, 1.375rem); letter-spacing: -0.015em; line-height: 1.25;
+  text-wrap: balance;
 }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after {
@@ -301,7 +308,7 @@ a { color: inherit; }
   transition: transform 160ms var(--ease);
 }
 .faq details[open] summary::after { transform: rotate(45deg); }
-.faq details p { padding-bottom: 1.5rem; max-width: 38em; color: var(--ink-2); }
+.faq details p { padding-bottom: 1.5rem; max-width: 38em; color: var(--ink-2); text-wrap: pretty; }
 
 .closing { background: var(--sky); padding: var(--band) var(--edge); }
 .closing .mega { font-size: clamp(3rem, 14vw, 5.75rem); }
@@ -312,7 +319,7 @@ a { color: inherit; }
 .foot ul { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; }
 .foot a { text-decoration: none; font-weight: 500; }
 .foot ul a:hover { color: #fff; text-decoration: underline; text-underline-offset: 0.3em; }
-.foot p { font-size: 0.875rem; }
+.foot p { font-size: 0.875rem; text-wrap: pretty; }
 
 .stick {
   position: fixed; inset: auto 0 0 0; z-index: 20;
@@ -412,21 +419,13 @@ a { color: inherit; }
 .mega--m { font-size: clamp(2.75rem, 14.4vw, 4.5rem); letter-spacing: -0.042em; line-height: 0.92; }
 .mega--s { font-size: clamp(2.25rem, 11.4vw, 3.5rem); letter-spacing: -0.04em; line-height: 0.96; }
 
-/* ?ad=ads: three of their ads, in a row that runs off the right edge */
-.stack--ads { display: flex; align-items: flex-start; gap: 0.875rem; width: calc(100% + var(--edge)); padding-bottom: 0; }
-.stack--ads img { flex: 0 0 auto; width: 62%; }
-.stack--ads img + img { width: 54%; }
-
-/* ?ad=price: the notification list in front */
-@media (max-width: 39.99rem) {
-  .stack--alerts .stack__base { display: none; }
-  .stack--alerts .stack__list { display: block; position: static; width: min(100%, 24.5rem); animation: none; }
-}
+/* From 40rem up. ?ad=ads: three of their ads, in a row that runs off the right edge.
+   ?ad=price and ?ad=stock: the notification list in front. A phone has its own pictures (section 14). */
 @media (min-width: 40rem) {
   .mega--m, .mega--s.mega--wide-m { font-size: min(9.2vw, 8.5rem); letter-spacing: -0.045em; line-height: 0.9; }
   .mega--s { font-size: min(6.8vw, 6.25rem); letter-spacing: -0.042em; line-height: 0.94; }
-  .stack--ads { gap: 1.25rem; padding-bottom: 0; }
-  .stack--ads img { width: 46%; }
+  .stack--ads { display: flex; align-items: flex-start; gap: 1.25rem; width: calc(100% + var(--edge)); padding-bottom: 0; }
+  .stack--ads img { flex: 0 0 auto; width: 46%; }
   .stack--ads img + img { width: 42%; }
   .stack--alerts .stack__list { width: 40%; top: -6%; }
 }
@@ -500,6 +499,9 @@ body:has(.page--sky) { background: var(--sky); }   /* no seam between the header
 .btn--line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 .btn--line:hover { background: var(--ink); color: #fff; }
 .btn--wide { width: 100%; }
+/* next to a field, the second button is filled: an outlined one reads as another field */
+.auth .btn--line { background: var(--line); box-shadow: none; }
+.auth .btn--line:hover { background: var(--ink); }
 .or { display: flex; align-items: center; gap: 1rem; color: var(--ink-2); font-size: 0.9375rem; }
 .or::before, .or::after { content: ""; flex: 1; height: 2px; background: var(--line); }
 
@@ -544,7 +546,128 @@ body:has(.page--sky) { background: var(--sky); }   /* no seam between the header
   .help { grid-template-columns: repeat(2, 1fr); gap: 4rem clamp(2rem, 5vw, 5rem); }
 }
 
-/* ---------- 14. Motion and print ---------- */
+/* ---------- 14. Phones: what changes under 40rem ---------- */
+/* A phone does not get a small copy of the wide page. It gets its own pictures, one module of the product each,
+   cut from the demo store at three times their size, and a shorter page.
+   .phone is shown under 40rem only, .desk from 40rem up. */
+@media (min-width: 40rem) { .phone { display: none !important; } }
+@media (max-width: 39.99rem) {
+  .desk { display: none !important; }
+  :root { --band: 3.75rem; }
+  .lead { font-size: 1.0625rem; }
+  .head { gap: 1rem; margin-bottom: 1.75rem; }
+  .top { padding-block: 1rem; }
+  .top__nav a:not(.btn) { padding-block: 0.75rem; }
+
+  /* The first screen. With the browser's bars on, a phone shows about 660px: the question, the field, the button and
+     the offer fit in that, and the product shows under them. The question keeps 18.4% of the width and gives way
+     to the height when the screen is short (svh; the line before it is for browsers without that unit). */
+  .hero { padding-top: 4.5rem; padding-bottom: 2.5rem; }
+  h1.mega:not(.mega--m):not(.mega--s) { font-size: clamp(2.75rem, 18.4vw, 5.75rem); font-size: clamp(2.75rem, min(18.4vw, 9.4svh), 5.75rem); }
+  h1.mega--s { font-size: clamp(2.25rem, 11.4vw, 3.5rem); font-size: clamp(2.25rem, min(11.4vw, 7.4svh), 3.5rem); }
+  /* the tight tracking also closes the gaps between words: at phone sizes the main question gets some of it back.
+     Its breaks are set by hand, so this moves none of them. Ad headlines are sized to the edge of the screen and stay as they are. */
+  h1.mega:not([class*="mega--"]) { word-spacing: 0.08em; }
+  .hero .lead { margin-top: 1.125rem; line-height: 1.4; }
+  .hero .ask { margin-top: 1.25rem; }
+  .ask input, .ask .btn { height: 3.5rem; }
+  .hero__row { gap: 1.75rem; }
+  .band--after-hero { padding-top: var(--band); }
+
+  /* one module at full width, and a second one docked under it: both edges on the gutters, nothing covered */
+  .stack { display: grid; gap: 0; margin-bottom: 0; padding-bottom: 0; }
+  .stack img { width: 100%; box-shadow: 0 1px 2px rgba(12, 31, 52, 0.1), 0 18px 36px -20px rgba(12, 31, 52, 0.4); }
+  .stack__move { position: relative; margin-top: -0.5rem; }
+  /* one small line under the pictures: whose screens these are, and who changes the price */
+  .stack__note { margin-top: 0.875rem; font-size: 0.875rem; line-height: 1.45; font-weight: 500; color: var(--ink); text-wrap: pretty; }
+  /* the alert first, the competitor it is about under it: the part a visitor can act on is the part that shows above the fold */
+  .stack--alert-first .stack__move { order: -1; z-index: 1; margin: 0 0 -0.5rem; }
+  /* ?ad=price: two cards about prices, apart */
+  .stack--prices { gap: 0.625rem; }
+  .stack--prices .stack__move { margin: 0; }
+
+  /* the four steps: smaller numerals, closer together */
+  .steps { gap: 1.625rem; margin-top: 2rem; }
+  .steps li { grid-template-columns: 2.875rem 1fr; column-gap: 0.875rem; }
+  .steps li::before { font-size: 3.5rem; }
+
+  /* rows that scroll sideways stop on a card, and the next card shows at the edge */
+  .reel { scroll-snap-type: x mandatory; gap: 0.75rem; padding-bottom: 1.5rem; }
+  .reel img, .reel img:first-child { width: min(76vw, 18rem); box-shadow: var(--shadow-soft); }
+  .reel--cards { margin-inline: calc(var(--edge) * -1); padding-top: 0; padding-bottom: 0.75rem; }
+  .reel--cards img, .reel--cards img:first-child { width: min(74vw, 18.125rem); }
+  .found { gap: 1.5rem; }
+  .found > * { min-width: 0; }
+
+  /* their moves, as the product shows them */
+  .feed { gap: 1.75rem; }
+  .alerts { display: grid; gap: 0.625rem; }
+  .alerts img { width: 100%; border-radius: var(--r-card); background: #fff; }
+  /* an ad page shows no picture twice: what its first screen already has is swapped or moved to the end further down */
+  .alerts [data-when] { display: none; }
+  [data-screens="prices"] .alerts [data-when="prices"] { display: block; }
+  [data-screens="prices"] .alerts [data-unless="prices"] { display: none; }
+  [data-screens="ads"] .reel--ads img:first-child { order: 1; }
+  .feed + .note { margin-top: 1.5rem; }
+
+  .duo { gap: 1.75rem; }
+  .trio { gap: 0.625rem; margin-top: 1.75rem; }
+  .trio li { position: relative; padding: 0 0 0 1.5rem; border: 0; font-weight: 500; font-size: 1.0625rem; line-height: 1.55; text-wrap: pretty; }
+  .trio li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 0.625rem; height: 0.625rem; border-radius: 0.1875rem; background: var(--teal); }
+
+  /* where the numbers come from: folded to one row */
+  .fold > summary {
+    display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
+    min-height: 3.5rem; padding: 0 1.25rem; cursor: pointer; list-style: none;
+    font-weight: 700; font-size: 1.0625rem; background: #fff; border: 2px solid var(--ink); border-radius: var(--r-field);
+  }
+  .fold > summary::-webkit-details-marker { display: none; }
+  .fold > summary::after {
+    content: ""; flex: 0 0 auto; width: 1rem; height: 1rem;
+    background: linear-gradient(var(--ink), var(--ink)) center / 100% 3px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 3px 100% no-repeat;
+    transition: transform 160ms var(--ease);
+  }
+  .fold[open] > summary::after { transform: rotate(45deg); }
+  .fold[open] > .sources { margin-top: 1.75rem; }
+  .sources { gap: 1.5rem; }
+
+  /* the price */
+  .price { gap: 2.25rem; }
+  .price__main .btn { width: 100%; }
+  .price__side { gap: 2rem; }
+  .closing__act { margin-top: 1.75rem; }
+
+  /* the footer: links a thumb can hit, and no space kept for the bar, which stays away while the footer shows */
+  .foot { padding-block: 2.5rem calc(2.5rem + env(safe-area-inset-bottom)); gap: 1.25rem; }
+  .foot ul { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 1.75rem; }
+  .foot ul a { display: inline-block; padding-block: 0.75rem; }
+
+  /* inner pages: buttons take the full width, the main one first, and small links get a thumb's height */
+  .row { flex-direction: column; }
+  .row .btn { width: 100%; }
+  .row .btn--line:first-child { order: 1; }
+  .auth .note .link, .crumb a { display: inline-block; padding-block: 0.75rem; margin-block: -0.5rem; }
+  .logo { padding-block: 0.375rem; margin-block: -0.375rem; }
+
+  /* the bar: a line on top so it reads on a white page, a button of 48px */
+  .stick { padding: 0.5rem var(--gutter) calc(0.5rem + env(safe-area-inset-bottom)); border-top: 1px solid rgba(12, 31, 52, 0.14); box-shadow: 0 -8px 24px -12px rgba(12, 31, 52, 0.22); }
+  .stick .btn { height: 3rem; }
+}
+/* a very short screen (a small old phone with the browser's bars on): the type gives way so the button stays on the first screen */
+@media (max-width: 39.99rem) and (max-height: 30rem) {
+  .hero { padding-top: 4rem; }
+  h1.mega:not(.mega--m):not(.mega--s), h1.mega--m { font-size: 2.5rem; }
+  h1.mega--s { font-size: 2rem; }
+  .hero .lead { margin-top: 0.625rem; font-size: 1rem; }
+  .hero .ask { margin-top: 0.75rem; }
+  .ask input, .ask .btn { height: 3rem; }
+}
+/* the smallest phones: the two halves of the field's label stay on one line */
+@media (max-width: 21.49rem) {
+  .ask__label { gap: 0.5rem; font-size: 0.8125rem; white-space: nowrap; }
+}
+
+/* ---------- 15. Motion and print ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
