@@ -109,7 +109,7 @@ a { color: inherit; }
 }
 .hero .lead { margin-top: 1.5rem; max-width: 33rem; }
 .hero__row { display: grid; gap: 2.75rem; }
-.terms { margin-top: 0.875rem; font-size: 0.875rem; line-height: 1.5; max-width: 33rem; color: var(--sky-2); }
+.terms { margin-top: 0.875rem; font-size: 0.875rem; line-height: 1.5; max-width: 33rem; color: var(--sky-2); text-wrap: balance; }
 .terms strong { color: var(--ink); font-weight: 700; }
 
 /* three real screens, one on top of the other */
