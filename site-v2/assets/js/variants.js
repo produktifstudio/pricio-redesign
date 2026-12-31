@@ -4,6 +4,7 @@
    proof  which set of screens is shown: "found", "ads", "stock" or "prices" (the figures in lp.html marked data-proof).
    size   optional: "m" or "s" sets the headline size by hand (see the function at the end of this file).
    Every number in a lead is on the live site in the same words: about 20 seconds, every day, 60+ days.
+   Keep a lead to about 115 characters: up to there it takes three lines on a phone from 360px wide, and the first screen holds.
 
    This file is loaded in the <head> of lp.html, and lp.html calls PRICIO_APPLY_VARIANT() right after its first screen,
    so the ad's own headline and screens are in place before the first paint. Nobody sees the default first,
@@ -11,7 +12,7 @@
 window.PRICIO_VARIANTS = {
   price: {
     h1: "Who is undercutting your store?",
-    lead: "Pricio finds your competitors in about 20 seconds. Then it checks their prices every day and shows who charges less than you.",
+    lead: "Pricio finds your competitors in about 20 seconds. Then it checks their prices every day and shows who charges less.",
     proof: "prices"
   },
   ads: {
@@ -21,7 +22,7 @@ window.PRICIO_VARIANTS = {
   },
   stock: {
     h1: "Which competitor just sold out?",
-    lead: "Pricio finds your competitors in about 20 seconds. When one sells out, it tells you and suggests how far to raise your price.",
+    lead: "Pricio finds your competitors in about 20 seconds. When one sells out, it tells you and suggests a higher price.",
     proof: "stock"
   },
   /* the five headlines of the live site's /lp-1 to /lp-5 */
@@ -35,7 +36,7 @@ window.PRICIO_VARIANTS = {
   lp4: { h1: "Stop running your business blind.", proof: "found" },
   lp5: {
     h1: "Stop repricing by hand.",
-    lead: "Pricio finds your competitors in about 20 seconds. Then it checks their prices every day and shows who charges less than you.",
+    lead: "Pricio finds your competitors in about 20 seconds. Then it checks their prices every day and shows who charges less.",
     proof: "prices"
   }
 };
@@ -63,7 +64,8 @@ window.PRICIO_APPLY_VARIANT = function () {
   headline.textContent = text;
   /* the line under the headline answers it: a variant can bring its own */
   var lead = document.querySelector('[data-variant-lead]');
-  if (lead && variant.lead) lead.textContent = variant.lead;
+  /* a number stays on the line with its unit: "20 seconds" and "60+ days" never break in the middle */
+  if (lead && variant.lead) lead.textContent = variant.lead.replace(/(\d\+?) (seconds|days)/g, '$1\u00a0$2');
   /* the screens under the field: the set the variant names, or the default set when it names none or one that is not on the page */
   var sets = [].slice.call(document.querySelectorAll('[data-proof]'));
   var wanted = sets.some(function (el) { return el.getAttribute('data-proof') === variant.proof; }) ? variant.proof : 'found';

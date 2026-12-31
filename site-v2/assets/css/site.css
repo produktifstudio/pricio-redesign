@@ -112,8 +112,10 @@ a { color: inherit; }
 }
 .hero .lead { margin-top: 1.5rem; max-width: 33rem; }
 .hero__row { display: grid; gap: 2.75rem; }
-.terms { margin-top: 0.875rem; font-size: 0.875rem; line-height: 1.5; max-width: 33rem; color: var(--sky-2); text-wrap: balance; }
+.terms { margin-top: 0.875rem; font-size: 0.875rem; line-height: 1.5; max-width: 33rem; color: var(--sky-2); }
 .terms strong { color: var(--ink); font-weight: 700; }
+/* the offer breaks between its two sentences and never inside the price: a sentence that does not fit beside the first moves down whole */
+.keep { display: inline-block; }
 
 /* three real screens, one on top of the other */
 .stack { position: relative; margin-bottom: -5.5rem; padding-bottom: 4.75rem; }
@@ -523,10 +525,10 @@ body:has(.page--sky) { background: var(--sky); }   /* no seam between the header
 .help__list a:hover { color: var(--teal-ink); }
 .help__item { display: grid; gap: 0.25rem; }
 .help__item b { font-weight: 700; }
-.help__item span { font-weight: 400; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-2); }
+.help__item span { font-weight: 400; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
 
 /* long text: help articles and legal pages */
-.prose { max-width: 42rem; }
+.prose { max-width: 42rem; text-wrap: pretty; }   /* no paragraph ends on one short word alone */
 .prose h2 { font-weight: 800; font-size: 1.625rem; letter-spacing: -0.025em; line-height: 1.15; margin: 3rem 0 0.75rem; }
 .prose h3 { font-weight: 700; font-size: 1.1875rem; margin: 2rem 0 0.5rem; }
 .prose p, .prose ul, .prose ol { margin: 0 0 1.125rem; }
@@ -633,6 +635,8 @@ body:has(.page--sky) { background: var(--sky); }   /* no seam between the header
 
   /* the price */
   .price { gap: 2.25rem; }
+  /* sized so the first sentence of the offer, the one with the price, fits on one line on a phone from 320px wide */
+  .price__main .lead { font-size: clamp(0.8125rem, 4.3vw, 1.0625rem); }
   .price__main .btn { width: 100%; }
   .price__side { gap: 2rem; }
   .closing__act { margin-top: 1.75rem; }
@@ -662,9 +666,10 @@ body:has(.page--sky) { background: var(--sky); }   /* no seam between the header
   .hero .ask { margin-top: 0.75rem; }
   .ask input, .ask .btn { height: 3rem; }
 }
-/* the smallest phones: the two halves of the field's label stay on one line */
+/* the smallest phones: the two halves of the field's label stay on one line, and so does the first sentence of the offer */
 @media (max-width: 21.49rem) {
   .ask__label { gap: 0.5rem; font-size: 0.8125rem; white-space: nowrap; }
+  .terms { font-size: 0.8125rem; }
 }
 
 /* ---------- 15. Motion and print ---------- */

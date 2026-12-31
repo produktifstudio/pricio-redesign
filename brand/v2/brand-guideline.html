@@ -387,7 +387,7 @@
         <div class="states">
           <div><small>Empty. The label says what to type, the example shows the format.</small>
             <form class="ask" onsubmit="return false"><label class="ask__label" for="g1">Your store URL <span>Nothing to install</span></label><div class="ask__row"><input id="g1" type="text" inputmode="url" placeholder="yourstore.com" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" type="submit">Find my competitors</button></div></form>
-            <p class="terms"><strong>3-day free trial: $0 today, then $99/month. Cancel anytime.</strong></p></div>
+            <p class="terms"><strong><span class="keep">3-day free trial: $0 today, then $99/month.</span> <span class="keep">Cancel anytime.</span></strong></p></div>
           <div><small>Not an address. The message is ink on a white slip with a red edge, because red text is too weak on sky.</small>
             <form class="ask is-invalid" onsubmit="return false"><label class="ask__label" for="g2">Your store URL <span>Nothing to install</span></label><div class="ask__row"><input id="g2" type="text" value="my store" aria-invalid="true" aria-describedby="g2-error"><button class="btn" type="submit">Find my competitors</button></div><p class="ask__error" id="g2-error">Type your store’s full URL, like yourstore.com</p></form></div>
         </div>
@@ -398,6 +398,8 @@
         <li>URL keyboard, no auto-capitals, no autocorrect. A pasted link is cleaned to the bare address when the form is sent.</li>
         <li>Under 640px the button sits under the field at the same width. From 640px they share one frame.</li>
         <li>The offer always follows, word for word: “3-day free trial: $0 today, then $99/month. Cancel anytime.” Nothing comes after it.</li>
+        <li>When the offer needs two lines, it breaks between its two sentences: the first line is the whole offer with the price, the second is “Cancel anytime.” The price is never left on a line of its own.</li>
+        <li>A number stays on the line with its unit: “20 seconds”, “$0 today”, “3 days”, “60+ days”. In the pages they are joined by a no-break space.</li>
       </ul>
 
       <h3 class="h3">Buttons</h3>
