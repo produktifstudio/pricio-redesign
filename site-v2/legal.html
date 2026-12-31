@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy · Pricio</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="What Pricio reads, what it stores, and who else it talks to.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&text=PRICIO.&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top top--page">
+  <a class="logo" href="index.html" aria-label="Pricio home"><img src="assets/img/pricio-mark-128.png" width="32" height="32" alt=""><span>PRICIO<i>.</i></span></a>
+  <nav class="top__nav" aria-label="Main">
+    <a href="index.html">Back to site</a>
+    <a href="login.html">Log in</a>
+  </nav>
+</header>
+
+<main id="main" class="page">
+  <div class="wrap">
+    <article>
+      <div class="page__head">
+        <h1 class="title">Privacy Policy</h1>
+        <p class="lead">Effective 16 November 2026</p>
+      </div>
+      <!-- The text below is the live policy, unchanged. It still describes Pricio as a Shopify app. See handover/README.md, "Copy that contradicts itself". -->
+      <div class="prose">
+        <h2>Who we are</h2>
+        <p>Pricio is a Shopify app that tracks competitor prices and reprices your products according to rules you define. This policy explains what the app reads from your store, what it stores, and who else it talks to. How we process data on your behalf is also set out in our <a href="legal.html">Terms of Service</a>.</p>
+        <h2>What we access from Shopify</h2>
+        <p>Pricio requests five permissions, and nothing else:</p>
+        <ul>
+        <li>read_products: to read your products, variants, prices and images, and a product’s description when you open the brief for an ad clone</li>
+        <li>read_inventory: to read stock levels shown next to each product</li>
+        <li>write_products: to update a product’s price when you apply a suggestion, or when a rule you enabled applies it for you</li>
+        <li>read_orders: to count how many units of each product sold in the last 30 days, so we can estimate the monthly value of a price change, and to total your daily sales for the Summary page</li>
+        <li>read_reports: to read your store’s daily visits (sessions) from Shopify analytics, so we can show your store’s conversion rate</li>
+        </ul>
+        <p>From orders, Pricio reads each order’s date and totals (sales, refunds, taxes, discounts and shipping), whether it was the customer’s first order, and the quantity and product of each line item. It keeps them as daily totals for your store and units sold per product. It does <strong>not</strong> read or request customer names, emails, phone numbers, addresses or payment details, and it does not request access to your customer list.</p>
+        <h2>Ad accounts you connect</h2>
+        <p>You can connect Meta Ads and Google Ads from Settings to see blended ad spend and ROAS. This is optional. With your permission (Meta ads_read, Google Ads read access), Pricio reads only daily spend, impressions, clicks and conversions per ad account. It cannot create, edit or pause campaigns. Disconnecting removes the access token and the spend data we stored.</p>
+        <h2>What we store</h2>
+        <ul>
+        <li>Store details Shopify provides at install: shop domain, store name, account email, owner name, primary domain, currency and plan name</li>
+        <li>Product data: title, SKU, handle, barcode, vendor, category, price, compare-at price, cost, inventory quantity and image URL</li>
+        <li>Sales totals: units sold per product in the last 30 days, and per day for the last 180 days: order count, sales, refunds, taxes, discounts, shipping charged, units, cost of goods, and how many orders came from new versus returning customers. Individual orders and customer details are never stored</li>
+        <li>Ad spend, if you connect an ad account: account name and currency, daily spend, impressions, clicks, conversions and conversion value for the last 180 days, and the access token, stored encrypted at rest</li>
+        <li>Competitor data: the competitor listing linked to each product, its price history, rating, availability and seller, and public ads from the Meta Ad Library</li>
+        <li>Your configuration: pricing rules, scan schedule, notification settings and saved reports</li>
+        <li>Ad clones: the ads Pricio writes for you and the brief you write for them</li>
+        <li>An activity log of every competitor check, match decision and price change, so you can audit what the app did</li>
+        <li>API tokens you create, stored only as a hash. The token itself is shown once and never stored</li>
+        </ul>
+        <p>We do not store shopper or customer information. Sales totals cannot be linked back to a customer or an order.</p>
+        <h2>What we write back</h2>
+        <p>The only thing Pricio writes to your store is a product’s price, and only when you apply a suggestion or enable a rule in automatic mode. Every write is recorded in the activity log with the rule that caused it, and can be undone from the product’s tracking history.</p>
+        <h2>Who else processes data</h2>
+        <p>Pricio uses these services to operate. Each receives only what its job requires:</p>
+        <ul>
+        <li><strong>Cloudflare:</strong> Hosts the application, stores its database (Workers, D1) and delivers notification emails to the address on your Shopify account.</li>
+        <li><strong>MrScraper:</strong> Fetches public competitor pages: Amazon listings, competitor Shopify stores and the Meta Ad Library.</li>
+        <li><strong>OpenRouter:</strong> Routes our AI requests to the models that judge which competitor listing matches a product and that write ad clones. Receives product and candidate listing titles and prices. For an ad clone it also receives your store name, the product’s vendor, category and tags, the competitor’s ad and your brief. Never receives shopper data.</li>
+        <li><strong>Meta Platforms:</strong> Measures our own advertising on Facebook and Instagram through the Meta Pixel and Conversions API. See Advertising measurement below.</li>
+        <li><strong>Google:</strong> Google Tag Manager loads our own advertising and analytics tags, such as Google Ads and Google Analytics. See Advertising measurement below.</li>
+        <li><strong>PostHog:</strong> Product analytics, hosted in the US. Receives the pages you visit, what you click and which setup steps you finish, with your Pricio user ID and shop domain. On our public website it also records sessions, with everything typed into a field hidden.</li>
+        <li><strong>Frankfurter and open.er-api.com:</strong> Provide daily exchange rates. Receive currency codes only, never your data.</li>
+        </ul>
+        <p>We do not sell your data or your customers’ data, and we do not use it to train models. Your store, product and sales data is never shared with advertisers.</p>
+        <h2>Advertising measurement</h2>
+        <p>Our public website and sign-up pages use the Meta Pixel, and our server sends the same events to Meta’s Conversions API, so we can tell which of our ads bring merchants to Pricio. The events are: a page view, starting sign-up, finishing a Shopify install, starting a subscription, and finishing the product tour.</p>
+        <ul>
+        <li>Sent with each event: the page address, your IP address and browser user agent, and Meta’s own _fbp and _fbc cookies</li>
+        <li>When you are signed in: your account email and Pricio user ID, both hashed with SHA-256 before they leave our server</li>
+        <li>Never sent: product, competitor, pricing, sales or shopper data from your store</li>
+        </ul>
+        <p>Our pages also load Google Tag Manager, which runs the Google advertising and analytics tags we choose, such as Google Ads and Google Analytics. These receive the page address, your IP address, browser details and Google’s own cookies, never store, product or shopper data.</p>
+        <p>When you arrive from one of our ads, we also save the campaign tags and the Meta or Google click ID from that link with your Pricio account, so we know which ad brought you.</p>
+        <p>You can limit this with the ad preferences in your Facebook, Instagram or Google account, by blocking third-party cookies, or with a content blocker.</p>
+        <h2>How long we keep it</h2>
+        <ul>
+        <li>While the app is installed, we keep your data so the app can work and show history.</li>
+        <li>Sales and ad spend totals cover a rolling 180 days and are refreshed on every sync.</li>
+        <li>Disconnecting an ad account deletes its token and spend data immediately.</li>
+        <li>When you uninstall, Shopify notifies us and we immediately revoke the stored access token, so the app can no longer reach your store.</li>
+        <li>Shopify then sends a shop data erasure request, normally 48 hours after uninstall. On receiving it we permanently delete everything we hold for your store: products, sales totals, competitors with their prices, catalogs and ads, AI ad clones, rules, history, settings, reports, ad account data, background tasks and help chats.</li>
+        </ul>
+        <h2>Security</h2>
+        <ul>
+        <li>All traffic is served over HTTPS, and data moving between our services is encrypted with TLS.</li>
+        <li>Our database is encrypted at rest with AES-256 by our hosting provider, Cloudflare.</li>
+        <li>Shopify access tokens and API credentials are held as encrypted secrets, never in the codebase.</li>
+        <li>Webhooks from Shopify are rejected unless their HMAC signature verifies.</li>
+        <li>Each store’s data is scoped to that store and is not readable by another.</li>
+        </ul>
+        <h2>Your rights</h2>
+        <p>You can request a copy of your data, or its deletion, at any time. Requests made through Shopify, including customer data requests and erasure requests, reach us automatically as compliance webhooks and are actioned. You can also write to us directly at <a href="mailto:hello@pricio.ai">hello@pricio.ai</a>. Uninstalling the app begins deletion without any further action from you.</p>
+        <h2>Changes</h2>
+        <p>If this policy changes materially we will update the effective date above and notify merchants with an active installation by email.</p>
+        <h2>Contact</h2>
+        <p>Questions about this policy or your data: <a href="mailto:hello@pricio.ai">hello@pricio.ai</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <a class="logo logo--on-navy" href="index.html" aria-label="Pricio home"><img src="assets/img/pricio-mark-128.png" width="32" height="32" alt=""><span>PRICIO<i>.</i></span></a>
+  <ul>
+    <li><a href="start.html?live=no">Explorer</a></li>
+    <li><a href="help.html">Help Center</a></li>
+    <li><a href="legal.html">Privacy</a></li>
+    <li><a href="legal.html">Terms</a></li>
+    <li><a href="login.html">Log in</a></li>
+  </ul>
+  <p>© 2026 Pricio. Competitive pricing for Shopify.</p>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

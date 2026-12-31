@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start with Pricio</title>
+<meta name="description" content="Find the stores that sell what you sell. 3-day free trial, then $99/month.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1cc4e8">
+<link rel="icon" href="assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&text=PRICIO.&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top top--page top--sky">
+  <a class="logo" href="index.html" aria-label="Pricio home"><img src="assets/img/pricio-mark-dark-128.png" width="32" height="32" alt=""><span>PRICIO<i>.</i></span></a>
+  <nav class="top__nav" aria-label="Main">
+    <a href="login.html">Log in</a>
+  </nav>
+</header>
+
+<main id="main" class="page page--sky" data-start>
+  <div class="wrap"><div class="narrow">
+
+    <!-- Step: is the store live? Copy is the live page's, word for word. -->
+    <section data-step="live">
+      <div class="page__head">
+        <h1 class="title">Do you have a live store yet?</h1>
+        <p class="lead">We’ll show you the right thing first.</p>
+      </div>
+      <div class="flow">
+        <div class="choices">
+          <a class="choice" href="start.html?live=yes" data-track="start_live_yes"><b>Yes, it’s live</b><span>See your competitors’ prices and ads next to yours</span></a>
+          <a class="choice" href="start.html?live=no" data-track="start_live_no"><b>Not yet</b><span>Browse winning ads for ideas. No login needed</span></a>
+        </div>
+        <p class="note">Selling on Amazon or Walmart counts as live.</p>
+      </div>
+    </section>
+
+    <!-- Step: the store's address. Skipped when the visitor already typed it on the homepage. -->
+    <section data-step="store" hidden>
+      <div class="page__head">
+        <h1 class="title">What is your store’s address?</h1>
+        <p class="lead">Stores that sell what you sell show up in about 20 seconds.</p>
+      </div>
+      <form class="ask" id="find-start" action="start.html" method="get" novalidate data-form="start">
+        <label class="ask__label" for="store-start">Your store’s address <span>Nothing to install</span></label>
+        <div class="ask__row">
+          <input id="store-start" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="yourstore.com" aria-describedby="store-start-error">
+          <button class="btn" type="submit">Find my competitors</button>
+        </div>
+        <p class="ask__error" id="store-start-error" role="alert">Type your store’s full address, like yourstore.com</p>
+      </form>
+      <p class="terms"><strong>3-day free trial: $0 today, then $99/month. Cancel anytime.</strong> You add a card in Stripe’s checkout when the trial starts.</p>
+    </section>
+
+    <!-- Step: no store yet. Copy is the live page's, word for word. -->
+    <section data-step="niche" hidden>
+      <div class="page__head">
+        <h1 class="title">What do you want to sell?</h1>
+        <p class="lead">Pick any. You can change this later.</p>
+      </div>
+      <div class="flow flow--loose">
+        <div class="chips" role="group" aria-label="What do you want to sell?">
+          <button class="chip" type="button" aria-pressed="false">Pets</button>
+          <button class="chip" type="button" aria-pressed="false">Beauty</button>
+          <button class="chip" type="button" aria-pressed="false">Home</button>
+          <button class="chip" type="button" aria-pressed="false">Fitness</button>
+          <button class="chip" type="button" aria-pressed="false">Fashion</button>
+          <button class="chip" type="button" aria-pressed="false">Kids</button>
+          <button class="chip" type="button" aria-pressed="false">Kitchen</button>
+          <button class="chip" type="button" aria-pressed="false">Gadgets</button>
+        </div>
+        <div class="field">
+          <label for="admire">Or paste a Shopify store you admire</label>
+          <input id="admire" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="theirstore.com">
+          <p class="note">Pricio shows its winning ads, its prices and the stores it competes with.</p>
+        </div>
+        <div class="row">
+          <a class="btn btn--line" href="start.html">Back</a>
+          <button class="btn" type="button" data-handoff>Continue</button>
+        </div>
+        <p class="note">$0 today. $99/month after 3 days. Cancel anytime.</p>
+      </div>
+    </section>
+
+    <!-- Where this preview ends and the app begins. Not a real screen: remove it when the page is wired up. -->
+    <section data-step="handoff" hidden>
+      <div class="page__head" data-handoff-for="store">
+        <h1 class="title">Next, Pricio finds your competitors.</h1>
+        <p class="lead">This preview stops here. In the live product the scan for <strong data-store>your store</strong> starts now, with no second form to fill in.</p>
+      </div>
+      <div class="page__head" data-handoff-for="other" hidden>
+        <h1 class="title">This preview stops here.</h1>
+        <p class="lead">The next screen belongs to the product, not to this mock.</p>
+      </div>
+      <a class="btn btn--line" href="index.html">Back to the homepage</a>
+    </section>
+
+  </div></div>
+</main>
+
+<footer class="foot">
+  <a class="logo logo--on-navy" href="index.html" aria-label="Pricio home"><img src="assets/img/pricio-mark-128.png" width="32" height="32" alt=""><span>PRICIO<i>.</i></span></a>
+  <ul>
+    <li><a href="start.html?live=no">Explorer</a></li>
+    <li><a href="help.html">Help Center</a></li>
+    <li><a href="legal.html">Privacy</a></li>
+    <li><a href="legal.html">Terms</a></li>
+    <li><a href="login.html">Log in</a></li>
+  </ul>
+  <p>© 2026 Pricio. Competitive pricing for Shopify.</p>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script>
+/* preview only: a sandboxed frame does not submit forms, so the address goes to the next page as a plain link */
+document.addEventListener('submit', function (event) {
+  var form = event.target;
+  if (event.defaultPrevented || !form.getAttribute('action') || (form.getAttribute('method') || 'get').toLowerCase() !== 'get') return;
+  event.preventDefault();
+  var query = new URLSearchParams(new FormData(form)).toString();
+  location.assign(form.getAttribute('action') + (query ? '?' + query : ''));
+});
+</script>
+</body>
+</html>

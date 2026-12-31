@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricio: competitor prices, ads and alerts for Shopify</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Type your store’s address and Pricio finds the stores that sell what you sell, on Amazon and in rival Shopify stores. Then it checks their prices, ads and new products every day. 3-day free trial, then $99/month.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pricio. Your competitors, in plain sight.">
+<meta property="og:description" content="Competitor prices, ads and alerts for Shopify. 3-day free trial, then $99/month.">
+<!-- the share picture: replace the path with the full address of the file once the site has a domain -->
+<meta property="og:image" content="assets/img/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pricio. Who else sells what you sell? Three screens from the dashboard: the competitors found, one of their ads, and an alert.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1cc4e8">
+<link rel="icon" href="assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&text=PRICIO.&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="logo" href="index.html" aria-label="Pricio home"><img src="assets/img/pricio-mark-dark-128.png" width="32" height="32" alt=""><span>PRICIO<i>.</i></span></a>
+  <nav class="top__nav" aria-label="Main">
+    <a class="wide" href="#how">How it works</a>
+    <a class="wide" href="#pricing">Pricing</a>
+    <a class="wide" href="#faq">Questions</a>
+    <a href="login.html">Log in</a>
+    <a class="btn btn--small btn--paper wide" href="#find-top" data-focus data-track="header">Find my competitors</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- 1. Hero. One question, one field, and what comes back. -->
+  <section class="hero">
+    <h1 class="mega">Who else <br class="br-s">sells <br class="br-l">what <br class="br-s">you sell?</h1>
+
+    <div class="hero__row">
+      <div class="hero__act">
+        <p class="lead">Type your store’s address. They show up in about 20 seconds. Then Pricio checks their prices, ads and new products every day.</p>
+
+        <form class="ask" id="find-top" action="start.html" method="get" novalidate data-form="hero">
+          <label class="ask__label" for="store-top">Your store’s address <span>Nothing to install</span></label>
+          <div class="ask__row">
+            <input id="store-top" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="yourstore.com" aria-describedby="store-top-error">
+            <button class="btn" type="submit">Find my competitors</button>
+          </div>
+          <p class="ask__error" id="store-top-error" role="alert">Type your store’s full address, like yourstore.com</p>
+        </form>
+
+        <p class="terms"><strong>3-day free trial: $0 today, then $99/month. Cancel anytime.</strong> You add a card in Stripe’s checkout when the trial starts.</p>
+      </div>
+
+      <figure class="stack">
+        <picture>
+          <source media="(max-width: 39.99rem)" srcset="assets/img/competitors-phone.webp" width="440" height="456">
+          <img class="stack__table" src="assets/img/competitors-wide.webp" width="939" height="590" fetchpriority="high" alt="Pricio’s tracked competitors table. Seven rows: Shopify stores and Amazon sellers, each with its channel, matched listings, catalog size, new products and active ads.">
+        </picture>
+        <img class="stack__ad" src="assets/img/ad-winner.webp" width="384" height="522" alt="A competitor’s Meta ad for a leather crossbody bag, flagged Likely winner, running 83 days.">
+        <div class="stack__alert"><img src="assets/img/alert-out-of-stock.webp" width="1234" height="198" alt="A Pricio alert titled Out of stock: room to raise. Canvas Daypack 20L. A competitor is out of stock, you are at $58.00, and the button says Raise to $59.99."></div>
+        <figcaption>Three screens from the Pricio dashboard: the competitors it found, one of their ads, and an alert.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. How it works: four steps, in the order they happen -->
+  <section class="band band--after-hero" id="how">
+    <div class="wrap">
+      <h2 class="h2 h2--wide">From your store’s address to your competitors in a minute</h2>
+      <ol class="steps">
+        <li>
+          <h3 class="h3">Enter your store</h3>
+          <p>Type your store’s address. There is no app to add: Pricio reads your public product pages.</p>
+        </li>
+        <li>
+          <h3 class="h3">We find your competitors</h3>
+          <p>Stores that sell what you sell show up in about 20 seconds, each checked to be a real store.</p>
+        </li>
+        <li>
+          <h3 class="h3">Start your free trial</h3>
+          <p>Add a card in Stripe’s secure checkout. $0 today, $99/month after 3 days, cancel anytime.</p>
+        </li>
+        <li>
+          <h3 class="h3">Watch them every day</h3>
+          <p>Their prices, ads and new products are checked every day and wait in your dashboard.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3. Who they are: the list, and one competitor's shelf -->
+  <section class="band band--mist">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2">Competitors found for you</h2>
+        <div class="head__side">
+          <p class="lead">Pricio AI searches Amazon and rival Shopify stores for each best seller and keeps the same product or the closest direct competitor, with a match score and a one-line reason.</p>
+          <p class="note">You can untick any that do not fit, or paste a product link or store yourself.</p>
+        </div>
+      </div>
+
+      <div class="found">
+        <figure class="card found__table">
+          <picture>
+            <source media="(max-width: 47.99rem)" srcset="assets/img/competitors-phone.webp" width="440" height="456">
+            <img src="assets/img/competitors-wide.webp" width="939" height="590" loading="lazy" alt="The tracked competitors table again, in full: each store or Amazon seller with its channel and how many of your listings it matches.">
+          </picture>
+        </figure>
+        <div class="found__open">
+          <h3 class="h3">Then open any of them</h3>
+          <p>Open any competitor to see how visited their website is, all their running ads and the brands they compete with. Below is one competitor’s catalog, as Pricio lists it.</p>
+        </div>
+      </div>
+    </div>
+    <ul class="shelf" aria-label="Eight products from one competitor’s catalog, each with its price" tabindex="0">
+      <li><img src="assets/img/shelf-1.webp" width="216" height="300" loading="lazy" alt="‘The Military’ Canvas Duffel Backpack, $49.99"></li>
+      <li><img src="assets/img/shelf-2.webp" width="216" height="300" loading="lazy" alt="‘The Street’ Large Travel Backpack, $49.99"></li>
+      <li><img src="assets/img/shelf-3.webp" width="216" height="300" loading="lazy" alt="‘The Vintage Traveler’ Faux Leather Backpack, $64.99"></li>
+      <li><img src="assets/img/shelf-4.webp" width="216" height="300" loading="lazy" alt="17-Inch Urban Men’s Waterproof Backpack, $59.99"></li>
+      <li><img src="assets/img/shelf-5.webp" width="216" height="300" loading="lazy" alt="Canvas and Leather Roll-Top Vintage Backpack, $79.99"></li>
+      <li><img src="assets/img/shelf-6.webp" width="216" height="300" loading="lazy" alt="Canvas and Leather Rugged Messenger Bag, $79.99"></li>
+      <li><img src="assets/img/shelf-7.webp" width="216" height="300" loading="lazy" alt="Coffee Canvas Crossbody Backpack, $49.99"></li>
+      <li><img src="assets/img/shelf-8.webp" width="216" height="300" loading="lazy" alt="Double-Deck Waterproof School Backpack V2, $42.99"></li>
+    </ul>
+  </section>
+
+  <!-- 4. What they did, and your move. White is their move, cyan is yours. -->
+  <section class="band band--navy">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 voice">Hear about every move, <b>with the move to make.</b></h2>
+        <div class="head__side">
+          <p class="lead">When a competitor runs out of stock, changes a price or pushes a new ad, Pricio tells you and suggests what to do about it.</p>
+        </div>
+      </div>
+
+      <div class="feed">
+        <ul class="moves">
+          <li><p>PawNest is out of stock on Cat Tunnel Donut Bed. <b>Raise to $42.90 while they restock.</b></p></li>
+          <li><p>Kittyhaus dropped to $16.49 on Silvervine Dental Sticks, 13% under you.</p></li>
+          <li><p>Amazon seller raised to $29.99 on Canvas Daypack. <b>You have room to move up.</b></p></li>
+          <li><p>Groomly launched 3 new ads for a slicker brush like yours.</p></li>
+        </ul>
+        <div class="feed__side">
+          <figure class="card"><img src="assets/img/notifications.webp" width="392" height="486" loading="lazy" alt="Four Pricio notifications: a competitor out of stock, a weekly summary of one stock-out and one price cut, a conversion rate change, and an ad check for nine competitors."></figure>
+          <ul class="plain">
+            <li>Out of stock, back in stock, price drops and price raises</li>
+            <li>New ads, and the same ad running for days</li>
+            <li>Your own low stock, before you sell out</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">The four lines are examples of alerts, and their store names are sample data. The picture is the notification list of a demo store.</p>
+    </div>
+  </section>
+
+  <!-- 5. Prices -->
+  <section class="band">
+    <div class="wrap duo">
+      <div class="duo__text">
+        <h2 class="h2">Know if you are overpriced or underpriced</h2>
+        <p class="lead">Pricio finds the same product on Amazon and in rival Shopify stores, then tells you where each best seller sits against the market.</p>
+        <ul class="plain">
+          <li>Competitors found for you, each with a match score and a one-line reason</li>
+          <li>Suggested prices that respect your minimum margin</li>
+          <li>Hourly, daily or weekly checks, your choice</li>
+        </ul>
+      </div>
+      <div class="duo__shot">
+        <figure class="card duo__chart"><img src="assets/img/price-positioning.webp" width="1500" height="740" loading="lazy" alt="Pricio’s Price Positioning chart for six matched products: none overpriced, one underpriced, five at a fair price."></figure>
+        <figure class="card duo__move"><img src="assets/img/alert-raise.webp" width="482" height="198" loading="lazy" alt="A Pricio suggestion. Out of stock, room to raise: Canvas Daypack 20L. The competitor is out of stock and you are at $58.00. A button says Raise to $59.99."></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Their ads -->
+  <section class="band band--sky">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2">See the ads that are working for them</h2>
+        <div class="head__side">
+          <p class="lead">Pricio reads the Meta Ad Library for every competitor and keeps the ads that sell products like yours, so you know what to test next.</p>
+          <ul class="plain">
+            <li>Ads running 60+ days are flagged as likely winners</li>
+            <li>New launches and long runs show up the day they happen</li>
+          </ul>
+          <p class="note">No store yet? <a class="link" href="start.html?live=no" data-track="ads_no_store">Browse winning ads for ideas</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="reel" role="group" aria-label="Four Meta ads from one competitor, as Pricio shows them" tabindex="0">
+      <img class="card" src="assets/img/ad-winner.webp" width="384" height="522" loading="lazy" alt="A Meta ad for a leather crossbody bag. Likely winner, running 83 days. Angle: leather bag with USB charging. Offer: 27% off.">
+      <img class="card" src="assets/img/ad-1.webp" width="354" height="427" loading="lazy" alt="A Meta ad for a canvas and leather backpack. Active, new, running 6 days.">
+      <img class="card" src="assets/img/ad-2.webp" width="355" height="427" loading="lazy" alt="A Meta ad for a leather crossbody backpack with 27% off. Active, new, running 8 days.">
+      <img class="card" src="assets/img/ad-3.webp" width="355" height="427" loading="lazy" alt="A Meta ad for a black crossbody bag with 27% off. Active, new, running 19 days.">
+    </div>
+  </section>
+
+  <!-- 7. Explorer -->
+  <section class="band">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2">Find the shops that are scaling in your niche</h2>
+        <div class="head__side">
+          <p class="lead">Search a product or niche and see the Shopify stores running Meta ads for it right now, with their best sellers, their ads and the pages they send people to. The list grows every day.</p>
+        </div>
+      </div>
+      <figure class="wide-shot">
+        <picture>
+          <source media="(max-width: 47.99rem)" srcset="assets/img/explorer.webp" width="1374" height="660">
+          <img src="assets/img/explorer-full.webp" width="1986" height="1036" loading="lazy" alt="Pricio’s Explorer screen, with tabs for shops, products, ads, advertisers and landing pages. A search box says Search shops, products or a niche, like dog harness, over a wall of ad pictures, with counts of shops, running ads, new this week and best sellers.">
+        </picture>
+      </figure>
+      <ul class="trio">
+        <li>Ready-made lists like New and scaling and Biggest advertisers</li>
+        <li>Filter by niche, country, shop age and running ads</li>
+        <li>Save ads and shops in folders, and track any shop in one click</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8. Where the numbers come from -->
+  <section class="band band--mist">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2">Where the numbers come from</h2>
+        <div class="head__side">
+          <p class="lead">No black box. Every price, match and suggestion in Pricio can be traced back to its source.</p>
+        </div>
+      </div>
+      <dl class="sources">
+        <div><dt>Your store’s public pages</dt><dd>Your products and prices are read from your store’s own public pages when you sign up. There is nothing to install, and Pricio never changes anything in your store.</dd></div>
+        <div><dt>Rival Shopify stores</dt><dd>New rival stores are found with a Google search. Prices, stock and variants are read from each store’s own public pages.</dd></div>
+        <div><dt>Amazon listings</dt><dd>Amazon prices, stock and “bought in past month” demand come from the listing itself, converted at the day’s ECB rate.</dd></div>
+        <div><dt>Meta Ad Library</dt><dd>Competitor ads come from Meta’s public Ad Library, up to 600 running ads per Page, read daily.</dd></div>
+        <div><dt>Explorer</dt><dd>Shops are found through the Meta ads that lead to them, and only Shopify stores are kept. Best sellers, apps and theme come from each store’s own pages.</dd></div>
+        <div><dt>Pricio AI matching</dt><dd>A language model compares candidates and keeps the same or closest product, with a match score and a one-line reason you can read.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 9. Against doing it yourself -->
+  <section class="band">
+    <div class="wrap">
+      <h2 class="h2 h2--wide">How Pricio stacks up against doing it yourself</h2>
+      <div class="vs" role="region" aria-label="Pricio compared with doing it by hand or in a spreadsheet" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col"><span class="vh">Job</span></th><th scope="col">By hand</th><th scope="col">Spreadsheet</th><th scope="col">Pricio</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Find competitors on Amazon and Shopify</th><td data-label="By hand">Search every product</td><td data-label="Spreadsheet">Paste every URL</td><td data-label="Pricio">Found for you, with a match score</td></tr>
+            <tr><th scope="row">Keep competitor prices current</th><td data-label="By hand">When you remember</td><td data-label="Spreadsheet">Refresh it yourself</td><td data-label="Pricio">Hourly, daily or weekly checks</td></tr>
+            <tr><th scope="row">See which competitor ads are working</th><td data-label="By hand">Scroll the Ad Library</td><td class="no" data-label="Spreadsheet"><span class="dash" aria-hidden="true"></span><span class="vh">No</span></td><td data-label="Pricio">Likely winners flagged, for products like yours</td></tr>
+            <tr><th scope="row">Find shops that are scaling in your niche</th><td data-label="By hand">Scroll the Ad Library</td><td class="no" data-label="Spreadsheet"><span class="dash" aria-hidden="true"></span><span class="vh">No</span></td><td data-label="Pricio">Explorer of shops running Meta ads</td></tr>
+            <tr><th scope="row">Know when a competitor moves</th><td class="no" data-label="By hand"><span class="dash" aria-hidden="true"></span><span class="vh">No</span></td><td class="no" data-label="Spreadsheet"><span class="dash" aria-hidden="true"></span><span class="vh">No</span></td><td data-label="Pricio">Alerts for price, stock and new ads</td></tr>
+            <tr><th scope="row">Cost</th><td data-label="By hand">Your time</td><td data-label="Spreadsheet">Your time</td><td data-label="Pricio">$99/month, 3-day free trial</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. One price -->
+  <section class="band band--navy" id="pricing">
+    <div class="wrap price">
+      <div class="price__main">
+        <h2 class="vh">Pricing</h2>
+        <p class="price__num" aria-label="99 dollars a month"><span>$</span>99<small>/month</small></p>
+        <p class="lead">3-day free trial: $0 today, then $99/month. Cancel anytime.</p>
+        <a class="btn btn--sky" href="#find-end" data-focus data-track="price">Find my competitors</a>
+      </div>
+      <div class="price__side">
+        <div>
+          <h3 class="h3">What you pay, and when</h3>
+          <ol class="bill">
+            <li><b>Today</b><span>You add a card in Stripe’s secure checkout and pay $0.</span></li>
+            <li><b>After 3 days</b><span>The first charge of $99. Then $99 each month.</span></li>
+            <li><b>If you cancel</b><span>Cancel from the Subscription page. Cancel during the trial and you are never charged.</span></li>
+          </ol>
+        </div>
+        <div>
+          <h3 class="h3">What is in Pricio Pro</h3>
+          <ul class="plain">
+            <li>Competitors found on Amazon and in rival Shopify stores</li>
+            <li>Competitor Meta ads, with likely winners flagged</li>
+            <li>Explorer of shops that run Meta ads, with saved folders</li>
+            <li>Alerts for price changes, stock outs and new ads</li>
+            <li>Hourly, daily or weekly competitor checks</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Questions -->
+  <section class="band" id="faq">
+    <div class="wrap duo duo--faq">
+      <div class="duo__text">
+        <h2 class="h2">Questions merchants ask</h2>
+        <p class="lead">More answers in the <a class="link" href="help.html">help center</a>.</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>What does Pricio cost?</summary>
+          <p>$99 per month after a 3-day free trial. You add a card when you start and pay $0 today; the first charge comes after 3 days. Payments go through Stripe, and you can cancel anytime from the Subscription page.</p>
+        </details>
+        <details>
+          <summary>Does Pricio change my prices automatically?</summary>
+          <p>No. Pricio has no access to your store, so it never changes your prices. It shows where you are priced above or below your competitors, and you change prices in your own store.</p>
+        </details>
+        <details>
+          <summary>How does Pricio find my competitors?</summary>
+          <p>Pricio AI searches Amazon and rival Shopify stores for each best seller and keeps the same product or the closest direct competitor, with a match score and a one-line reason. You can untick any that do not fit, or paste a product link or store yourself.</p>
+        </details>
+        <details>
+          <summary>Where do competitor prices come from?</summary>
+          <p>From Amazon listings and from rival Shopify stores. Each check records the price and stock status, converted to your store currency at the day’s ECB exchange rate.</p>
+        </details>
+        <details>
+          <summary>Where do competitor ads come from?</summary>
+          <p>From Meta’s public Ad Library. Pricio reads all the ads your competitors run, shows the ones for products like yours first and flags the ones running 60+ days as likely winners.</p>
+        </details>
+        <details>
+          <summary>What is the Explorer?</summary>
+          <p>A growing list of Shopify stores that run Meta ads, with their best sellers, ads, advertisers and landing pages. Search a product or niche, start from a list like New and scaling, save ads and shops in folders, and track any shop as a competitor in one click.</p>
+        </details>
+        <details>
+          <summary>What can Pricio see in my store?</summary>
+          <p>Only what anyone can see on your store’s public pages: products, prices and stock. Pricio has no access to your store’s admin, orders or customers.</p>
+        </details>
+        <details>
+          <summary>How many products can I track?</summary>
+          <p>Up to 1,000 products per store, on the free trial and on Pricio Pro. Each product counts once, however many variants it has.</p>
+        </details>
+        <details>
+          <summary>How often are competitor prices checked?</summary>
+          <p>Hourly, daily or weekly, your choice. You can also re-check any listing on demand in about 10 seconds.</p>
+        </details>
+        <details>
+          <summary>What happens if I cancel?</summary>
+          <p>Cancel from the Subscription page, on Stripe’s own page. You are not charged again and keep Pricio until the end of the period you paid for. Cancel during the trial and you are never charged.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. The field again -->
+  <section class="closing">
+    <h2 class="mega">Your competitors. <br>In plain sight.</h2>
+    <div class="closing__act">
+      <form class="ask" id="find-end" action="start.html" method="get" novalidate data-form="closing">
+        <label class="ask__label" for="store-end">Your store’s address <span>Nothing to install</span></label>
+        <div class="ask__row">
+          <input id="store-end" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="yourstore.com" aria-describedby="store-end-error">
+          <button class="btn" type="submit">Find my competitors</button>
+        </div>
+        <p class="ask__error" id="store-end-error" role="alert">Type your store’s full address, like yourstore.com</p>
+      </form>
+      <p class="terms"><strong>3-day free trial: $0 today, then $99/month. Cancel anytime.</strong> You add a card in Stripe’s checkout when the trial starts.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <a class="logo logo--on-navy" href="index.html" aria-label="Pricio home"><img src="assets/img/pricio-mark-128.png" width="32" height="32" alt=""><span>PRICIO<i>.</i></span></a>
+  <ul>
+    <li><a href="start.html?live=no">Explorer</a></li>
+    <li><a href="help.html">Help Center</a></li>
+    <li><a href="legal.html">Privacy</a></li>
+    <li><a href="legal.html">Terms</a></li>
+    <li><a href="login.html">Log in</a></li>
+  </ul>
+  <p>© 2026 Pricio. Competitive pricing for Shopify.</p>
+</footer>
+
+<div class="stick">
+  <a class="logo" href="index.html" aria-label="Pricio home"><img src="assets/img/pricio-mark-128.png" width="28" height="28" alt=""><span>PRICIO<i>.</i></span></a>
+  <p>3-day free trial: $0 today, then $99/month.</p>
+  <a class="btn" href="#find-top" data-focus data-track="sticky">Find my competitors</a>
+</div>
+
+<script src="assets/js/site.js"></script>
+<script>
+/* preview only: a sandboxed frame does not submit forms, so the address goes to the next page as a plain link */
+document.addEventListener('submit', function (event) {
+  var form = event.target;
+  if (event.defaultPrevented || !form.getAttribute('action') || (form.getAttribute('method') || 'get').toLowerCase() !== 'get') return;
+  event.preventDefault();
+  var query = new URLSearchParams(new FormData(form)).toString();
+  location.assign(form.getAttribute('action') + (query ? '?' + query : ''));
+});
+</script>
+</body>
+</html>

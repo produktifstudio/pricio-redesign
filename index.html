@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricio redesign preview</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&text=PRICIO.&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* layout: one navy bar holds the page menu and the width switch; under it the page itself, alone.
+     The colours and faces are the site's own, so the frame does not compete with what it shows. */
+  --navy: #0c1f34;
+  --navy-line: #2a3f57;
+  --navy-2: #c9d3de;
+  --sky: #1cc4e8;
+  --ink: #161c27;
+  --mist: #e9edf1;
+  --paper: #ffffff;
+  --font: 'Libre Franklin', 'Franklin Gothic Medium', 'Helvetica Neue', Arial, sans-serif;
+  --font-logo: 'Outfit', 'Libre Franklin', sans-serif;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); background: var(--mist); color: var(--paper); font: 500 0.9375rem/1.3 var(--font); -webkit-font-smoothing: antialiased; }
+
+.bar { display: flex; align-items: center; gap: 0.625rem 1rem; padding: 0.625rem 1rem; background: var(--navy); }
+.bar__name { display: flex; align-items: center; gap: 0.5rem; flex: 1 1 auto; min-width: 0; }
+.bar__name img, .bar__name b { flex: 0 0 auto; }
+.bar__name img { display: block; width: 1.625rem; height: 1.625rem; }
+.bar__name b { font: 600 1.0625rem/1 var(--font-logo); letter-spacing: 0.08em; }
+.bar__name b i { font-style: normal; color: var(--sky); }
+.bar__name span { flex: 0 1 auto; min-width: 0; color: var(--navy-2); font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* when the bar runs out of room the menu narrows first, so the line that says this is a draft stays readable */
+.pick { display: flex; align-items: center; gap: 0.375rem; flex: 0 100 auto; min-width: 12.75rem; }
+.pick select { flex: 0 1 auto; min-width: 0; width: 23rem; height: 2.5rem; padding: 0 2.25rem 0 0.875rem; border: 1px solid var(--navy-line); border-radius: 0.625rem; background: var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.875rem center; color: var(--paper); font: inherit; font-weight: 600; text-overflow: ellipsis; appearance: none; -webkit-appearance: none; cursor: pointer; }
+.pick select option, .pick select optgroup { background: var(--paper); color: var(--ink); }
+.step { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid var(--navy-line); border-radius: 0.625rem; background: transparent; color: var(--paper); cursor: pointer; }
+.step svg { display: block; }
+.step:disabled { opacity: 0.35; cursor: default; }
+
+.width { display: flex; flex: 0 0 auto; padding: 0.1875rem; border: 1px solid var(--navy-line); border-radius: 0.625rem; }
+.width button { height: 2rem; padding: 0 0.875rem; border: 0; border-radius: 0.4375rem; background: transparent; color: var(--navy-2); font: inherit; font-weight: 600; cursor: pointer; }
+.width button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+
+.step:hover:not(:disabled), .pick select:hover { border-color: var(--navy-2); }
+.width button:hover:not([aria-pressed="true"]) { color: var(--paper); }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+
+.stage { min-height: 0; display: grid; }
+.stage iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--paper); }
+.stage.is-phone { justify-items: center; padding: 1.25rem 1rem; overflow: auto; }
+.stage.is-phone iframe { width: 390px; max-width: 100%; height: min(844px, 100%); min-height: 30rem; border-radius: 1.75rem; box-shadow: 0 1px 2px rgba(12, 31, 52, 0.1), 0 30px 60px -22px rgba(12, 31, 52, 0.45); }
+
+/* on a phone the page already has a phone's width: the switch goes, the menu takes its own row */
+@media (max-width: 47.99rem) {
+  .bar { flex-wrap: wrap; padding: 0.5rem 0.75rem; }
+  .bar__name { flex: 1 1 100%; }
+  .bar__name span { font-size: 0.8125rem; }
+  .width { display: none; }
+  .pick { flex: 1 1 100%; min-width: 0; }
+  .pick select { flex: 1 1 auto; width: auto; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar__name">
+    <img src="site-v2/assets/img/pricio-mark-128.png" width="26" height="26" alt="">
+    <b>PRICIO<i>.</i></b>
+    <span>Redesign draft. Not the live site.</span>
+  </div>
+  <div class="pick">
+    <button class="step" id="previous" type="button" aria-label="Previous page"><svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 1l-5 5 5 5"/></svg></button>
+    <select id="page" aria-label="Page to show"></select>
+    <button class="step" id="next" type="button" aria-label="Next page"><svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1l5 5-5 5"/></svg></button>
+  </div>
+  <div class="width" role="group" aria-label="Width">
+    <button id="as-phone" type="button" aria-pressed="false">Phone</button>
+    <button id="as-desktop" type="button" aria-pressed="true">Desktop</button>
+  </div>
+</header>
+<main class="stage" id="stage">
+  <iframe id="frame" title="The page"></iframe>
+</main>
+<script>
+(function () {
+  /* every view of the preview: the name in the address after #, where it sits in the menu, and the file it shows */
+  var VIEWS = [
+    { id: 'home', group: 'The site', label: 'Homepage', src: 'site-v2/index.html' },
+    { id: 'landing', group: 'The site', label: 'Ad landing page', src: 'site-v2/lp.html' },
+    { id: 'start', group: 'The site', label: 'Start: do you have a live store yet?', src: 'site-v2/start.html' },
+    { id: 'login', group: 'The site', label: 'Log in', src: 'site-v2/login.html' },
+    { id: 'creator-login', group: 'The site', label: 'Creator login', src: 'site-v2/creator-login.html' },
+    { id: 'help', group: 'The site', label: 'Help center', src: 'site-v2/help.html' },
+    { id: 'help-article', group: 'The site', label: 'Help article', src: 'site-v2/help-article.html' },
+    { id: 'legal', group: 'The site', label: 'Privacy and terms', src: 'site-v2/legal.html' },
+    { id: 'not-found', group: 'The site', label: 'Not found', src: 'site-v2/404.html' },
+
+    { id: 'landing-price', group: 'Landing page, one headline per ad', label: 'Who is undercutting your store?', src: 'site-v2/lp.html?ad=price' },
+    { id: 'landing-ads', group: 'Landing page, one headline per ad', label: 'Which ads are your competitors running?', src: 'site-v2/lp.html?ad=ads' },
+    { id: 'landing-stock', group: 'Landing page, one headline per ad', label: 'Which competitor just sold out?', src: 'site-v2/lp.html?ad=stock' },
+    { id: 'landing-lp1', group: 'Landing page, one headline per ad', label: 'Grow your brand without hiring anyone.', src: 'site-v2/lp.html?ad=lp1' },
+    { id: 'landing-lp2', group: 'Landing page, one headline per ad', label: 'Decide faster than your competitor.', src: 'site-v2/lp.html?ad=lp2' },
+    { id: 'landing-lp3', group: 'Landing page, one headline per ad', label: 'Stop staring at dashboards. Know what to do next.', src: 'site-v2/lp.html?ad=lp3' },
+    { id: 'landing-lp4', group: 'Landing page, one headline per ad', label: 'Stop running your business blind.', src: 'site-v2/lp.html?ad=lp4' },
+    { id: 'landing-lp5', group: 'Landing page, one headline per ad', label: 'Stop repricing by hand.', src: 'site-v2/lp.html?ad=lp5' },
+
+    { id: 'start-store', group: 'The steps after the first button', label: 'What is your store’s address?', src: 'site-v2/start.html?live=yes' },
+    { id: 'start-niche', group: 'The steps after the first button', label: 'What do you want to sell?', src: 'site-v2/start.html?live=no' },
+    { id: 'start-found', group: 'The steps after the first button', label: 'Next, Pricio finds your competitors.', src: 'site-v2/start.html?url=yourstore.com' },
+
+    { id: 'brand-guideline', group: 'Brand', label: 'Brand guideline', src: 'brand/v2/brand-guideline.html' },
+    { id: 'key-visual', group: 'Brand', label: 'Key visual, three versions', src: 'brand/v2/key-visual/kv.html' },
+  ];
+
+  var page = document.getElementById('page');
+  var frame = document.getElementById('frame');
+  var stage = document.getElementById('stage');
+  var previous = document.getElementById('previous');
+  var next = document.getElementById('next');
+  var asPhone = document.getElementById('as-phone');
+  var asDesktop = document.getElementById('as-desktop');
+  var byId = {};
+  var group = null;
+  var shown = null;
+
+  VIEWS.forEach(function (view) {
+    byId[view.id] = view;
+    if (!group || group.label !== view.group) {
+      group = document.createElement('optgroup');
+      group.label = view.group;
+      page.appendChild(group);
+    }
+    var option = document.createElement('option');
+    option.value = view.id;
+    option.textContent = view.label;
+    group.appendChild(option);
+  });
+
+  function current() { return byId[location.hash.slice(1)] || VIEWS[0]; }
+
+  /* show the view the address names; the frame only loads again when the view changed */
+  function show() {
+    var view = current();
+    var at = VIEWS.indexOf(view);
+    page.value = view.id;
+    previous.disabled = at === 0;
+    next.disabled = at === VIEWS.length - 1;
+    frame.title = view.label;
+    if (shown !== view.id) { shown = view.id; frame.src = view.src; }
+  }
+  function go(id) { if (location.hash.slice(1) === id) show(); else location.hash = id; }
+
+  page.addEventListener('change', function () { go(page.value); });
+  previous.addEventListener('click', function () { go(VIEWS[Math.max(0, VIEWS.indexOf(current()) - 1)].id); });
+  next.addEventListener('click', function () { go(VIEWS[Math.min(VIEWS.length - 1, VIEWS.indexOf(current()) + 1)].id); });
+  addEventListener('hashchange', show);
+
+  /* a link clicked inside the page moves the menu with it, where the browser lets this frame read the address */
+  frame.addEventListener('load', function () {
+    try {
+      var here = location.href.replace(/[?#].*$/, '').replace(/[^\/]*$/, '');
+      var there = frame.contentWindow.location.href.split('#')[0];
+      if (there.indexOf(here) !== 0) return;
+      var path = there.slice(here.length);
+      var match = VIEWS.filter(function (view) { return view.src === path; })[0];
+      if (match && match.id !== shown) { shown = match.id; go(match.id); }
+    } catch (error) { /* opened from a folder, the browser keeps the address to itself: the menu stays where it was */ }
+  });
+
+  function setWidth(phone) {
+    stage.classList.toggle('is-phone', phone);
+    asPhone.setAttribute('aria-pressed', String(phone));
+    asDesktop.setAttribute('aria-pressed', String(!phone));
+    try { localStorage.setItem('pricio-preview-width', phone ? 'phone' : 'desktop'); } catch (error) {}
+  }
+  asPhone.addEventListener('click', function () { setWidth(true); });
+  asDesktop.addEventListener('click', function () { setWidth(false); });
+  var kept = null;
+  try { kept = localStorage.getItem('pricio-preview-width'); } catch (error) {}
+  var small = matchMedia('(max-width: 47.99rem)');
+  if (kept === 'phone' && !small.matches) setWidth(true);
+  small.addEventListener('change', function () { if (small.matches) stage.classList.remove('is-phone'); });
+
+  show();
+})();
+</script>
+</body>
+</html>

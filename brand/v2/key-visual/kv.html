@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pricio key visual</title>
+<meta name="robots" content="noindex">
+<!-- The Pricio key visual, as one page. Open it with ?f=FORMAT&v=VERSION and take a screenshot at the
+     format's size, or run render.py in this folder to export every PNG.
+
+     f: 16x9 (1920x1080), og (1200x630), 4x5 (1080x1350), 9x16 (1080x1920), 1x1 (1080x1080)
+     v: a  the question, with three real screens from the product (the main one)
+        b  the alert line on navy: their move in white, your move in cyan, with a real alert
+        c  the closing line alone
+
+     Rules: the sky canvas is flat, the type is ink (never white on sky), and every picture is a real
+     screen from the product on a white card. The list may run off the right or bottom edge; the ad
+     and the alert stay whole. The wordmark sits top left. Wide formats carry the descriptor and the
+     address along the bottom; tall and square formats carry the address top right instead. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&text=PRICIO.&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 100vw; height: 100vh; overflow: hidden; background: #1cc4e8; color: #161c27; }
+  .kv { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; width: 100%; height: 100%; padding: var(--pad); padding-top: var(--top, var(--pad)); overflow: hidden; }
+  .kv--b { background: #0c1f34; color: #fff; }
+
+  .kv__head { display: flex; align-items: center; justify-content: space-between; }
+  .kv__addr { display: none; font: 600 var(--foot) / 1 "Libre Franklin", sans-serif; }
+  .kv--top .kv__addr { display: block; }
+  .kv--top .kv__foot { display: none; }
+  .kv__logo { display: flex; align-items: center; gap: calc(var(--logo) * 0.5); font: 600 var(--logo) / 1 "Outfit", sans-serif; letter-spacing: 0.08em; }
+  .kv__logo img { width: calc(var(--logo) * 1.65); height: calc(var(--logo) * 1.65); }
+  .kv__logo i { font-style: normal; color: #fff; }
+  .kv--b .kv__logo i { color: #1cc4e8; }
+
+  .kv__main { align-self: var(--align, center); position: relative; z-index: 1; }
+  .kv__line { font: 900 var(--type) / 0.88 "Libre Franklin", sans-serif; letter-spacing: -0.048em; white-space: nowrap; }
+  .kv--b .kv__line { font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; white-space: var(--wrap, nowrap); text-wrap: balance; }
+  .kv--b .kv__line b { display: block; font-weight: inherit; color: #1cc4e8; }
+  .kv__sub { margin-top: calc(var(--type) * 0.24); max-width: var(--subw); font: 500 var(--sub) / 1.36 "Libre Franklin", sans-serif; }
+  .kv__foot { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 2em; font: 600 var(--foot) / 1.3 "Libre Franklin", sans-serif; }
+  .kv--b .kv__foot { color: #c9d3de; }
+
+  /* three real screens: the competitors list, one of their ads, an alert */
+  .stack { position: absolute; left: var(--sx); top: var(--sy); width: var(--sw); }
+  .stack img { display: block; max-width: none; background: #fff; border-radius: var(--r); }
+  .stack__table, .stack__ad, .stack__alert { box-shadow: 0 2px 4px rgba(12, 31, 52, 0.1), 0 calc(var(--r) * 2) calc(var(--r) * 4) calc(var(--r) * -1.2) rgba(12, 31, 52, 0.5); }
+  .stack__table { width: 100%; }
+  .stack__ad { position: absolute; width: 32%; right: var(--ar); top: -13%; }
+  .stack__alert { position: absolute; left: -7%; top: var(--at, 52%); width: 62%; overflow: hidden; border-radius: var(--r); background: #fff; }
+  .stack__alert img { width: 210%; border-radius: 0; }
+
+  /* version b: one alert, cut by the right edge */
+  .kv__shot { display: block; width: var(--shot); max-width: none; margin-top: var(--gap); border-radius: var(--r) 0 0 var(--r); background: #fff; }
+</style>
+</head>
+<body>
+<div class="kv" id="kv">
+  <div class="kv__head">
+    <div class="kv__logo"><img id="mark" src="../../logo/pricio-mark-dark.png" alt=""><span>PRICIO<i>.</i></span></div>
+    <span class="kv__addr">pricio.ai</span>
+  </div>
+  <div class="kv__main">
+    <p class="kv__line" id="line"></p>
+    <p class="kv__sub" id="sub">Type your store’s address. They show up in about 20 seconds.</p>
+    <img class="kv__shot" id="shot" src="../../../site-v2/assets/img/alert-out-of-stock.webp" alt="">
+  </div>
+  <div class="kv__foot"><span>Competitor prices, ads and alerts for Shopify</span><span>pricio.ai</span></div>
+  <div class="stack" id="stack">
+    <img class="stack__table" src="../../../site-v2/assets/img/competitors-wide.webp" alt="">
+    <img class="stack__ad" src="../../../site-v2/assets/img/ad-winner.webp" alt="">
+    <div class="stack__alert"><img src="../../../site-v2/assets/img/alert-out-of-stock.webp" alt=""></div>
+  </div>
+</div>
+<script>
+  /* Sizes per format, in pixels of the finished picture.
+     pad, top (the room above the wordmark), logo, foot, r (card corner), addr ('top' puts pricio.ai top right and drops the bottom line)
+     a: type, sub, subw, then the stack: sx, sy, sw (left, top, width), ar (the ad's distance from the stack's right edge),
+        at (where the alert sits on the list)
+     b: type, wrap (may the line break by itself), shot (width of the alert), gap
+     c: type, tall (true breaks the line into four short lines) */
+  var FORMATS = {
+    '16x9': { pad: 96, logo: 34, foot: 26, r: 22, a: { type: 178, sub: 34, subw: 640, sx: 940, sy: 236, sw: 1080, ar: 172, at: '52%' }, b: { type: 148, wrap: 'nowrap', shot: 1900, gap: 60 }, c: { type: 208 } },
+    'og':   { pad: 60, logo: 22, foot: 17, r: 14, a: { type: 106, sub: 21, subw: 400, sx: 600, sy: 132, sw: 620, ar: 62, at: '52%' }, b: { type: 92, wrap: 'nowrap', shot: 1234, gap: 36 }, c: { type: 128 } },
+    '4x5':  { pad: 76, logo: 30, foot: 26, r: 20, addr: 'top', align: 'start', a: { type: 176, sub: 32, subw: 700, sx: 190, sy: 850, sw: 960, ar: 124, at: '30%' }, b: { type: 116, wrap: 'normal', shot: 1851, gap: 60 }, c: { type: 156, tall: true } },
+    '9x16': { pad: 80, top: 170, logo: 32, foot: 26, r: 22, align: 'start', a: { type: 184, sub: 40, subw: 820, sx: 150, sy: 1140, sw: 1000, ar: 126, at: '58%' }, b: { type: 118, wrap: 'normal', shot: 1851, gap: 70 }, c: { type: 154, tall: true } },
+    '1x1':  { pad: 72, logo: 28, foot: 24, r: 18, addr: 'top', align: 'start', a: { type: 152, sub: 29, subw: 600, sx: 230, sy: 716, sw: 900, ar: 104, at: '24%' }, b: { type: 110, wrap: 'normal', shot: 1728, gap: 50 }, c: { type: 156, tall: true } }
+  };
+  var LINES = {
+    a: ['Who else', 'sells what', 'you sell?'],
+    b: ['Hear about every move,', 'with the move to make.'],
+    c: ['Your competitors.', 'In plain sight.']
+  };
+  var TALL = ['Your', 'competitors.', 'In plain', 'sight.'];
+  var q = new URLSearchParams(location.search);
+  var f = FORMATS[q.get('f')] ? q.get('f') : '16x9';
+  var v = LINES[q.get('v')] ? q.get('v') : 'a';
+  var s = FORMATS[f], kv = document.getElementById('kv'), line = document.getElementById('line');
+  var set = function (name, value) { kv.style.setProperty(name, typeof value === 'number' ? value + 'px' : value); };
+  kv.className = 'kv kv--' + v;
+  ['pad', 'logo', 'foot', 'r'].forEach(function (k) { set('--' + k, s[k]); });
+  if (s.top) set('--top', s.top);
+  set('--type', s[v].type);
+  if (v === 'a') {
+    ['sub', 'subw', 'sx', 'sy', 'sw', 'ar'].forEach(function (k) { set('--' + k, s.a[k]); });
+    if (s.addr === 'top') kv.classList.add('kv--top');
+    set('--at', s.a.at);
+    if (s.align) set('--align', s.align);
+    LINES.a.forEach(function (text, i) { if (i) line.appendChild(document.createElement('br')); line.appendChild(document.createTextNode(text)); });
+    document.getElementById('shot').remove();
+    if (s.align) kv.querySelector('.kv__main').style.marginTop = (s.logo * 1.5) + 'px';
+  } else if (v === 'b') {
+    set('--wrap', s.b.wrap); set('--shot', s.b.shot); set('--gap', s.b.gap);
+    document.getElementById('mark').src = '../../logo/pricio-mark.png';
+    line.appendChild(document.createTextNode(LINES.b[0] + ' '));
+    var second = document.createElement('b'); second.textContent = LINES.b[1]; line.appendChild(second);
+    document.getElementById('sub').remove(); document.getElementById('stack').remove();
+  } else {
+    (s.c.tall ? TALL : LINES.c).forEach(function (text, i) { if (i) line.appendChild(document.createElement('br')); line.appendChild(document.createTextNode(text)); });
+    document.getElementById('sub').remove(); document.getElementById('shot').remove(); document.getElementById('stack').remove();
+  }
+</script>
+</body>
+</html>

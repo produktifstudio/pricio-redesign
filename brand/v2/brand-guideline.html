@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricio brand guideline</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../site-v2/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&text=PRICIO.&display=swap" rel="stylesheet">
+<!-- This page uses the site's own stylesheet, so every part shown below is the real one, not a picture of it. -->
+<link rel="stylesheet" href="../../site-v2/assets/css/site.css">
+<style>
+  /* Guideline-only layout. Nothing in this block belongs on the website. */
+  .g-cover { background: var(--sky); padding: 1.25rem var(--edge) clamp(3rem, 7vw, 6rem); }
+  .g-cover__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; font-weight: 600; font-size: 0.9375rem; }
+  .g-cover .mega { margin-top: clamp(3rem, 8vw, 7rem); }
+  .g-cover .lead { margin-top: 1.75rem; max-width: 44rem; }
+  .g-cover .note { margin-top: 1rem; max-width: 44rem; color: var(--sky-2); }
+  .g-index { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 2.25rem; font-weight: 700; }
+  .g-index a { text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+  .g-sec { padding-block: clamp(3rem, 6vw, 5.5rem); }
+  .g-sec > .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .g-sec > .wrap > .h2 { padding-top: 1.25rem; border-top: 3px solid var(--ink); font-size: clamp(2rem, 4.4vw, 3.25rem); }
+  .g-body { display: grid; gap: 2rem; min-width: 0; }
+  .g-body > p, .g-body > ul, .g-body > ol { max-width: 42rem; }
+  .g-body > p:first-child { font-size: 1.1875rem; font-weight: 500; line-height: 1.45; }
+  .g-body ul, .g-body ol.g-ol { display: grid; gap: 0.5rem; }
+  .g-body ul:not(.moves):not(.plain):not(.shelf) li { position: relative; padding-left: 1.5rem; }
+  .g-body ul:not(.moves):not(.plain):not(.shelf) li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 0.625rem; height: 0.625rem; border-radius: 0.1875rem; background: var(--teal); }
+  .g-ol { counter-reset: g; }
+  .g-ol li { counter-increment: g; position: relative; padding-left: 2rem; }
+  .g-ol li::before { content: counter(g); position: absolute; left: 0; font-weight: 800; color: var(--teal-ink); }
+  .g-body code { font: inherit; font-weight: 600; overflow-wrap: anywhere; }
+  @media (min-width: 62rem) {
+    .g-sec > .wrap { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 4rem; }
+    .g-sec > .wrap > .h2 { position: sticky; top: 1.5rem; align-self: start; }
+    .g-body { padding-top: 1.25rem; border-top: 3px solid var(--ink); }
+  }
+
+  .tile { display: grid; align-content: center; gap: 1.25rem; min-height: 11rem; padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: var(--r-card); min-width: 0; }
+  .tile--sky { background: var(--sky); }
+  .tile--sky .note { color: var(--sky-2); }
+  .tile--paper { background: #fff; box-shadow: inset 0 0 0 2px var(--line); }
+  .tile--mist { background: var(--mist); }
+  .tile--navy { background: var(--navy); color: #fff; }
+  .tile--navy .note { color: var(--navy-2); }
+  .tile--flush { padding: 0; overflow: hidden; }
+  .tile--flush img { width: 100%; }
+  .tiles { display: grid; gap: 1rem; }
+  @media (min-width: 40rem) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tiles--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .logo--big { gap: 1rem; }
+  .logo--big img { width: 3.5rem; height: 3.5rem; }
+  .logo--big span { font-size: 2.125rem; }
+  .logo--on-white i { color: var(--teal); }
+  .marks img { width: 4.5rem; height: 4.5rem; }
+
+  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1.5rem 1rem; }
+  .sw div { display: grid; gap: 0.25rem; font-size: 0.875rem; line-height: 1.45; color: var(--ink-2); }
+  .sw i { display: block; height: 5.5rem; margin-bottom: 0.375rem; border-radius: 0.875rem; }
+  .sw b { font-weight: 700; font-size: 1rem; color: var(--ink); }
+  .bar { display: flex; height: 4.5rem; border-radius: 0.875rem; overflow: hidden; box-shadow: inset 0 0 0 2px var(--line); }
+  .bar span { display: grid; place-items: center; font-size: 0.875rem; font-weight: 700; }
+
+  .scroll { overflow-x: auto; }
+  .tbl { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.45; }
+  .tbl th, .tbl td { padding: 0.75rem 1.25rem 0.75rem 0; border-top: 2px solid var(--line); text-align: left; vertical-align: top; }
+  .tbl thead th { border-top: 0; padding-top: 0; font-weight: 700; }
+  .tbl tbody tr:first-child td, .tbl tbody tr:first-child th { border-top-color: var(--ink); }
+  .tbl tbody th { font-weight: 700; }
+  .tbl .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tbl--wide { min-width: 52rem; }
+
+  .spec { display: grid; gap: 1.75rem; }
+  .spec > div { display: grid; gap: 0.625rem; padding-top: 1.25rem; border-top: 2px solid var(--line); }
+  .spec > div:first-child { border-top: 0; padding-top: 0; }
+  .spec small { font-size: 0.875rem; color: var(--ink-2); }
+  .g-mega { font-size: clamp(2.75rem, 9vw, 6.75rem); line-height: 0.88; }
+  .g-num { font-weight: 900; font-size: 5rem; line-height: 0.8; letter-spacing: -0.06em; color: var(--teal); }
+
+  .pair { display: grid; gap: 2rem; }
+  @media (min-width: 40rem) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; } }
+  .pair h3 { padding-bottom: 0.75rem; margin-bottom: 1rem; border-bottom: 2px solid var(--ink); }
+
+  .states { display: grid; gap: 1.75rem; }
+  .states > div { display: grid; gap: 0.625rem; }
+  .states small { font-size: 0.875rem; font-weight: 700; }
+  .states .ask { margin-top: 0; }
+  .g-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+  /* on the site these two come from .page--sky, the start flow's own canvas */
+  .tile--sky .choice:hover { background: var(--ink); color: #fff; }
+  .tile--sky .choice:hover span { color: var(--navy-2); }
+  .tile--paper .steps, .tile--paper .faq { margin-top: 0; }
+
+  .kvs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; align-items: start; }
+  .kvs img { width: 100%; border-radius: 0.625rem; }
+  .kvs figcaption { margin-top: 0.5rem; font-size: 0.875rem; color: var(--ink-2); }
+  .kvs .kvs__wide { grid-column: 1 / -1; }
+  @media (min-width: 62rem) { .kvs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .g-foot { background: var(--navy); color: var(--navy-2); padding: 2.5rem var(--edge); display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; align-items: center; justify-content: space-between; }
+  .g-foot ul { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; }
+  .g-foot a { font-weight: 600; text-underline-offset: 0.3em; }
+  @media print {
+    .g-sec { break-inside: avoid-page; }
+    .g-sec > .wrap > .h2 { position: static; }
+    .g-index { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="g-cover">
+  <div class="g-cover__top">
+    <a class="logo" href="../../site-v2/index.html" aria-label="Pricio"><img src="../logo/pricio-mark-dark.png" width="32" height="32" alt=""><span>PRICIO<i>.</i></span></a>
+    <span>Brand guideline, draft 0.2, 31 December 2026</span>
+  </div>
+  <h1 class="mega">Brand <br>guideline</h1>
+  <p class="lead">The competitor Pricio is measured against is a near-black page with a neon accent. Pricio goes the other way: daylight. A sky-blue canvas, one question in very large type, and real screens from the product, shown big. This page is the rules for that.</p>
+  <p class="note">A draft, built from the live product and the live site. Every colour is Pricio’s own, sampled from the product or the logo. The direction was approved on 31 December 2026.</p>
+  <nav class="g-index" aria-label="Contents">
+    <a href="#idea">The idea</a><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#shape">Space and shape</a><a href="#voices">The two voices</a><a href="#parts">Parts</a><a href="#screens">Product screens</a><a href="#kv">Key visual</a><a href="#words">Words and claims</a><a href="#motion">Motion</a><a href="#never">Never</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ================= THE IDEA ================= -->
+<section class="g-sec" id="idea">
+  <div class="wrap">
+    <h2 class="h2">The idea</h2>
+    <div class="g-body">
+      <p>Plain sight. A merchant does not know who else sells what they sell. Pricio puts it in front of them. So the brand hides nothing either: it is bright, it is large, and what it shows is the product itself.</p>
+      <figure class="tile tile--flush"><img src="../../handover/boards/v2/img/new-1440.png" width="1440" height="900" alt="The first screen of the new homepage: a sky-blue page, the question Who else sells what you sell in very large type, the store field, and three screens from the product."></figure>
+      <ol class="g-ol">
+        <li><b>Sky is the canvas.</b> The first screen and the last screen of a page are sky blue. So is the start flow, because it follows straight from the field.</li>
+        <li><b>One question, very large.</b> The first thing on a page is one line in heavy type that fills the width. It is the visitor’s own question or a plain statement, never a slogan about Pricio.</li>
+        <li><b>Real screens, shown big.</b> Every picture is a screen from the product on a white card. No illustration, no stock photo, no interface drawn for the website.</li>
+        <li><b>Navy is their side.</b> Anything about what a competitor did sits on navy. There, what they did is white and the move you can make is sky.</li>
+        <li><b>Rows run off the edge.</b> A list of things Pricio found, such as a competitor’s products or their ads, is a row that continues past the right edge. There is more than fits.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOGO ================= -->
+<section class="g-sec" id="logo">
+  <div class="wrap">
+    <h2 class="h2">Logo</h2>
+    <div class="g-body">
+      <p>The logo is the mark and the wordmark together. The mark is a rounded square with a P whose counter is a price tag. The wordmark is PRICIO in Outfit SemiBold, capitals, letter-spacing 0.08em, ending in a full stop. The full stop is part of the name: never drop it.</p>
+      <div class="tiles tiles--3">
+        <div class="tile tile--sky"><span class="logo logo--big"><img src="../logo/pricio-mark-dark.png" alt=""><span>PRICIO<i>.</i></span></span><p class="note">On sky: the dark mark, the wordmark in ink, the full stop white.</p></div>
+        <div class="tile tile--paper"><span class="logo logo--big logo--on-white"><img src="../logo/pricio-mark.png" alt=""><span>PRICIO<i>.</i></span></span><p class="note">On white or mist: the colour mark, the wordmark in ink, the full stop teal.</p></div>
+        <div class="tile tile--navy"><span class="logo logo--big logo--on-navy"><img src="../logo/pricio-mark.png" alt=""><span>PRICIO<i>.</i></span></span><p class="note">On navy: the colour mark, the wordmark white, the full stop sky.</p></div>
+      </div>
+      <div class="tiles tiles--3">
+        <div class="tile tile--mist"><div class="marks"><img src="../logo/pricio-mark.png" alt="The Pricio mark: a sky-blue rounded square with a dark P"></div><p class="note">Mark, colour. On white, mist and navy.<br><code>brand/logo/pricio-mark.png</code></p></div>
+        <div class="tile tile--sky"><div class="marks"><img src="../logo/pricio-mark-dark.png" alt="The Pricio mark: a black rounded square with a sky-blue P"></div><p class="note">Mark, dark. On sky, and for print in one ink.<br><code>brand/logo/pricio-mark-dark.png</code></p></div>
+        <div class="tile tile--navy"><div class="marks"><img src="../logo/pricio-mark-light.png" alt="The Pricio mark in white"></div><p class="note">Mark, white. On a photo or a dark colour that is not navy.<br><code>brand/logo/pricio-mark-light.png</code></p></div>
+      </div>
+      <div class="pair">
+        <div>
+          <h3 class="h3">Use</h3>
+          <ul>
+            <li>Mark and wordmark together, the mark on the left, the gap about a third of the mark’s width.</li>
+            <li>Clear space on every side: the height of the mark.</li>
+            <li>Smallest size: mark 20px high on screen, 6mm in print.</li>
+            <li>On sky, white, mist or flat navy. Nothing else.</li>
+            <li>The mark alone only where the name is already present: the favicon, the app icon, an avatar.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="h3">Do not</h3>
+          <ul>
+            <li>Put the colour mark on sky. It disappears. Use the dark mark.</li>
+            <li>Recolour the mark, outline it or add a shadow.</li>
+            <li>Set the wordmark in another typeface or in lower case.</li>
+            <li>Drop the full stop.</li>
+            <li>Put the logo on a gradient, a pattern or a busy photo.</li>
+            <li>Stretch, rotate or crop it.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">The mark files are Pricio’s own, taken from the live site. A vector (SVG) master was not available for this draft. Ask the designer of the mark for it before print work.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COLOUR ================= -->
+<section class="g-sec" id="colour">
+  <div class="wrap">
+    <h2 class="h2">Colour</h2>
+    <div class="g-body">
+      <p>Three canvases and one ink. Sky opens and closes a page. Navy holds what competitors did, and the price. White and mist are for reading. Type on sky and on white is always ink.</p>
+      <div class="bar" role="img" aria-label="Colour by area on the homepage: about 22% sky, 19% navy, 59% white and mist">
+        <span style="flex:22;background:var(--sky)">Sky</span>
+        <span style="flex:19;background:var(--navy);color:#fff">Navy</span>
+        <span style="flex:41;background:#fff">White</span>
+        <span style="flex:18;background:var(--mist)">Mist</span>
+      </div>
+      <p class="note">Measured on the homepage by the height of each band: sky about 22%, navy about 19%, white and mist about 59%. Keep a new page near that. A page that is mostly sky stops feeling like daylight and starts feeling like a poster.</p>
+      <div class="sw">
+        <div><i style="background:#1cc4e8"></i><b>Sky</b><span>#1cc4e8</span><span>The canvas of the first and last screen. On navy: your move, and the button</span></div>
+        <div><i style="background:#161c27"></i><b>Ink</b><span>#161c27</span><span>All type on sky and on white. Buttons</span></div>
+        <div><i style="background:#0c1f34"></i><b>Navy</b><span>#0c1f34</span><span>Their side: what a competitor did. The price. The footer</span></div>
+        <div><i style="background:#fff;box-shadow:inset 0 0 0 2px var(--line)"></i><b>White</b><span>#ffffff</span><span>Cards that hold a product screen. Reading sections</span></div>
+        <div><i style="background:#f3f5f7;box-shadow:inset 0 0 0 2px var(--line)"></i><b>Mist</b><span>#f3f5f7</span><span>A quiet band between two white ones. The app’s own background</span></div>
+        <div><i style="background:#058ca3"></i><b>Teal</b><span>#058ca3</span><span>Large numerals and list marks on white</span></div>
+        <div><i style="background:#046e80"></i><b>Teal ink</b><span>#046e80</span><span>Links in body text on white and mist</span></div>
+        <div><i style="background:#0f3f50"></i><b>Sky 2</b><span>#0f3f50</span><span>Secondary text on sky</span></div>
+        <div><i style="background:#55606e"></i><b>Ink 2</b><span>#55606e</span><span>Secondary text on white and mist</span></div>
+        <div><i style="background:#c9d3de"></i><b>Navy 2</b><span>#c9d3de</span><span>Secondary text on navy</span></div>
+        <div><i style="background:#dfe4ea"></i><b>Line</b><span>#dfe4ea</span><span>The rule between rows of a list</span></div>
+        <div><i style="background:#b3261e"></i><b>Error</b><span>#b3261e</span><span>The edge of a field error. Never text on sky</span></div>
+      </div>
+      <div class="scroll">
+        <table class="tbl">
+          <thead><tr><th>Text</th><th>On</th><th>Contrast</th><th>Use it for</th></tr></thead>
+          <tbody>
+            <tr><th>Ink</th><td>Sky</td><td class="num">8.22 : 1</td><td>All text on sky</td></tr>
+            <tr><th>Sky 2</th><td>Sky</td><td class="num">5.47 : 1</td><td>Secondary text on sky</td></tr>
+            <tr><th>White</th><td>Sky</td><td class="num">2.08 : 1</td><td>Never for text. Only the full stop of the wordmark</td></tr>
+            <tr><th>Ink</th><td>White</td><td class="num">17.08 : 1</td><td>All text</td></tr>
+            <tr><th>Ink 2</th><td>White</td><td class="num">6.39 : 1</td><td>Secondary text</td></tr>
+            <tr><th>Ink 2</th><td>Mist</td><td class="num">5.85 : 1</td><td>Secondary text</td></tr>
+            <tr><th>Teal ink</th><td>White</td><td class="num">5.92 : 1</td><td>Links in body text</td></tr>
+            <tr><th>Teal ink</th><td>Mist</td><td class="num">5.42 : 1</td><td>Links in body text</td></tr>
+            <tr><th>Teal</th><td>White</td><td class="num">3.97 : 1</td><td>Large numerals and marks only. Not body text</td></tr>
+            <tr><th>White</th><td>Navy</td><td class="num">16.65 : 1</td><td>All text on navy</td></tr>
+            <tr><th>Navy 2</th><td>Navy</td><td class="num">10.99 : 1</td><td>Secondary text on navy</td></tr>
+            <tr><th>Sky</th><td>Navy</td><td class="num">8.02 : 1</td><td>The move you can make</td></tr>
+            <tr><th>Sky</th><td>White</td><td class="num">2.08 : 1</td><td>Never. Sky is a surface, not a text colour on white</td></tr>
+            <tr><th>Placeholder #667180</th><td>White</td><td class="num">4.95 : 1</td><td>The example inside an empty field</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Ratios are computed with the WCAG 2 formula. Body text needs 4.5 : 1, large text and parts of the interface 3 : 1. The orange and green inside the product’s screens appear only inside screenshots. They are not brand colours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TYPE ================= -->
+<section class="g-sec" id="type">
+  <div class="wrap">
+    <h2 class="h2">Type</h2>
+    <div class="g-body">
+      <p>One typeface does the work: Libre Franklin, from regular to black. It is a gothic: plain, wide in the heavy weights, and at home at very large sizes. Outfit SemiBold is kept for one thing only, the wordmark.</p>
+      <div class="tile tile--sky"><p class="mega g-mega">Who else sells what you sell?</p></div>
+      <div class="scroll">
+        <table class="tbl tbl--wide">
+          <thead><tr><th>Style</th><th>Weight</th><th>Size</th><th>Line height</th><th>Letter-spacing</th></tr></thead>
+          <tbody>
+            <tr><th>The question</th><td>900</td><td>Phone: 18.4% of the screen width, 52 to 92px, three lines. From 640px: 12.5% of the width, up to 184px, two lines</td><td class="num">0.9, then 0.86</td><td class="num">−0.045em, then −0.048em</td></tr>
+            <tr><th>The closing line</th><td>900</td><td>Phone: 14% of the width, 48 to 92px. From 640px: 10.4% of the width, up to 156px</td><td class="num">0.9, then 0.86</td><td class="num">as above</td></tr>
+            <tr><th>Heading</th><td>800</td><td>8.6% of the width, 34 to 72px</td><td class="num">1</td><td class="num">−0.035em</td></tr>
+            <tr><th>Small heading</th><td>700</td><td>21px</td><td class="num">1.2</td><td class="num">−0.015em</td></tr>
+            <tr><th>Lead</th><td>500</td><td>18 to 21px</td><td class="num">1.45</td><td class="num">0</td></tr>
+            <tr><th>Body</th><td>400</td><td>17px</td><td class="num">1.55</td><td class="num">0</td></tr>
+            <tr><th>Note</th><td>400</td><td>14px. The smallest size on the site</td><td class="num">1.5</td><td class="num">0</td></tr>
+            <tr><th>Step numeral</th><td>900</td><td>80px, 120px from 992px. Teal</td><td class="num">0.8</td><td class="num">−0.06em</td></tr>
+            <tr><th>Price numeral</th><td>900</td><td>30% of the width, 112 to 240px</td><td class="num">0.78</td><td class="num">−0.065em</td></tr>
+            <tr><th>Wordmark</th><td>Outfit 600</td><td>20px in the header</td><td class="num">1</td><td class="num">0.08em</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="spec">
+        <div><p class="h2">See the ads that are working for them</p><small>Heading</small></div>
+        <div><p class="h3">We find your competitors</p><small>Small heading</small></div>
+        <div><p class="lead">Type your store’s address. They show up in about 20 seconds. Then Pricio checks their prices, ads and new products every day.</p><small>Lead</small></div>
+        <div><p>Only what anyone can see on your store’s public pages: products, prices and stock. Pricio has no access to your store’s admin, orders or customers.</p><small>Body</small></div>
+        <div><p class="g-num">1 2 3 4</p><small>Step numerals. Numbers mark an order and nothing else</small></div>
+      </div>
+      <div class="pair">
+        <div>
+          <h3 class="h3">Use</h3>
+          <ul>
+            <li>Sentence case everywhere. Left aligned, always.</li>
+            <li>The question breaks where it is told to: three lines on a phone, two from 640px. Check the breaks when the words change.</li>
+            <li>A headline that comes from an ad is sized by its length. The site does this by itself: see the developer handover.</li>
+            <li>Headings from 34px up are set tight, with a line height of 1 or less. Everything under that keeps normal spacing.</li>
+            <li>Typographic apostrophes and quotes: store’s, “bought in past month”.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="h3">Do not</h3>
+          <ul>
+            <li>Set white type on sky. It cannot be read.</li>
+            <li>Set a small label in capitals above a heading.</li>
+            <li>Centre a block of text.</li>
+            <li>Use a second typeface for text, an italic, or a weight under 400.</li>
+            <li>Colour one word of a heading. The only coloured words are a whole “your move” sentence on navy.</li>
+            <li>Go under 14px.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Libre Franklin and Outfit are open source (SIL Open Font License). The mock loads them from Google Fonts. For production, host the files yourself: one request less, and no third party sees the visit. The wordmark needs only seven characters of Outfit, so the mock asks for just those.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPACE AND SHAPE ================= -->
+<section class="g-sec" id="shape">
+  <div class="wrap">
+    <h2 class="h2">Space and shape</h2>
+    <div class="g-body">
+      <p>Shape comes from the logo. The mark is a rounded square, so cards, fields and buttons are rounded squares too. Nothing is a pill and nothing is a circle. Space is generous: a band has up to 144px above and below it.</p>
+      <div class="scroll">
+        <table class="tbl">
+          <thead><tr><th>What</th><th>Phone</th><th>Desktop</th><th>Token</th></tr></thead>
+          <tbody>
+            <tr><th>Page side padding</th><td>20px</td><td>up to 72px</td><td><code>--gutter</code></td></tr>
+            <tr><th>Content width</th><td>full</td><td>1296px</td><td><code>--wrap</code></td></tr>
+            <tr><th>Space above and below a band</th><td>72px</td><td>up to 144px</td><td><code>--band</code></td></tr>
+            <tr><th>Card corner</th><td>20px</td><td>20px</td><td><code>--r-card</code></td></tr>
+            <tr><th>Field and large button corner</th><td>18px</td><td>18px</td><td><code>--r-field</code></td></tr>
+            <tr><th>Small button corner</th><td>13px</td><td>13px</td><td><code>--r-btn</code></td></tr>
+            <tr><th>Field height</th><td>60px</td><td>56px, inside a 72px frame it shares with the button</td><td></td></tr>
+            <tr><th>Button height</th><td>60px, small 44px</td><td>60px, small 44px</td><td></td></tr>
+            <tr><th>Shadow under the first screen’s cards</th><td colspan="2">A deep, soft shadow in navy, pulled in at the sides</td><td><code>--shadow</code></td></tr>
+            <tr><th>Shadow under a card in a band</th><td colspan="2">The same, lighter</td><td><code>--shadow-soft</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>A shadow belongs to a white card that holds a product screen. Text, buttons and bands have none.</li>
+        <li>Rules are ink: 2px between questions, 3px above each step on a wide screen. On navy a rule is white at 16%.</li>
+        <li>Breakpoints: 480px (steps in two columns), 640px (the question goes to two lines, the field and its button share a frame), 768px (the comparison becomes a table), 992px (two columns, the sticky bar moves to the top), 1280px (the first screen gives the product more room).</li>
+        <li>On a phone, a product screen that cannot be read at that width is replaced by a crop of it, not shrunk.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE TWO VOICES ================= -->
+<section class="g-sec" id="voices">
+  <div class="wrap">
+    <h2 class="h2">The two voices</h2>
+    <div class="g-body">
+      <p>This part is Pricio’s own. The product has a module called “Out of stock: room to raise”. It tells you what a competitor did, then what you can do. The brand writes the same way and shows it with colour: their move in white, your move in sky. On navy only.</p>
+      <div class="tile tile--navy">
+        <p class="h2 voice">Hear about every move, <b>with the move to make.</b></p>
+      </div>
+      <div class="tile tile--navy">
+        <ul class="moves">
+          <li><p>PawNest is out of stock on Cat Tunnel Donut Bed. <b>Raise to $42.90 while they restock.</b></p></li>
+          <li><p>Kittyhaus dropped to $16.49 on Silvervine Dental Sticks, 13% under you.</p></li>
+        </ul>
+        <p class="note">Examples of alerts, in the words the live site uses. These store names are sample data.</p>
+      </div>
+      <div class="pair">
+        <div>
+          <h3 class="h3">Use</h3>
+          <ul>
+            <li>First what they did. Then what you can do.</li>
+            <li>The whole second part in sky, never one word of it.</li>
+            <li>When there is no move to suggest, the sentence stays white. Do not invent a move.</li>
+            <li>The meaning has to survive in black and white: the words carry it, the colour only helps.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="h3">Do not</h3>
+          <ul>
+            <li>Use sky on navy for emphasis, for a brand word or for a number.</li>
+            <li>Use the two voices on white or on sky.</li>
+            <li>Write a move the product does not suggest.</li>
+            <li>Promise that Pricio changes a price for you. It suggests. The merchant changes the price.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTS ================= -->
+<section class="g-sec" id="parts">
+  <div class="wrap">
+    <h2 class="h2">Parts</h2>
+    <div class="g-body">
+      <p>These are the real parts, drawn by the site’s own stylesheet. Type in the field, press Tab, press a button: what happens here is what happens on the site.</p>
+
+      <h3 class="h3">The store field</h3>
+      <div class="tile tile--sky">
+        <div class="states">
+          <div><small>Empty. The label says what to type, the example shows the format.</small>
+            <form class="ask" onsubmit="return false"><label class="ask__label" for="g1">Your store’s address <span>Nothing to install</span></label><div class="ask__row"><input id="g1" type="text" inputmode="url" placeholder="yourstore.com" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" type="submit">Find my competitors</button></div></form>
+            <p class="terms"><strong>3-day free trial: $0 today, then $99/month. Cancel anytime.</strong> You add a card in Stripe’s checkout when the trial starts.</p></div>
+          <div><small>Not an address. The message is ink on a white slip with a red edge, because red text is too weak on sky.</small>
+            <form class="ask is-invalid" onsubmit="return false"><label class="ask__label" for="g2">Your store’s address <span>Nothing to install</span></label><div class="ask__row"><input id="g2" type="text" value="my store" aria-invalid="true" aria-describedby="g2-error"><button class="btn" type="submit">Find my competitors</button></div><p class="ask__error" id="g2-error">Type your store’s full address, like yourstore.com</p></form></div>
+        </div>
+      </div>
+      <ul>
+        <li>The field lives on sky: the first screen, the last screen and the start flow. One field does one thing on the whole site.</li>
+        <li>The text in the field is 18px. Under 16px, iOS zooms the page when the field is tapped.</li>
+        <li>URL keyboard, no auto-capitals, no autocorrect. A pasted link is cleaned to the bare address when the form is sent.</li>
+        <li>Under 640px the button sits under the field at the same width. From 640px they share one frame.</li>
+        <li>The offer always follows, word for word: “3-day free trial: $0 today, then $99/month. Cancel anytime.” Then how the card is taken.</li>
+      </ul>
+
+      <h3 class="h3">Buttons</h3>
+      <div class="tiles">
+        <div class="tile tile--sky"><div class="g-row"><a class="btn" href="#parts">Find my competitors</a><a class="btn btn--line" href="#parts">Back</a></div><div class="g-row"><a class="btn btn--small btn--paper" href="#parts">Find my competitors</a></div><p class="note">On sky: ink, the outline for a second choice, and the small white one in the header.</p></div>
+        <div class="tile tile--navy"><div class="g-row"><a class="btn btn--sky" href="#parts">Find my competitors</a></div><p class="note">On navy: sky with ink text.</p></div>
+        <div class="tile tile--paper"><div class="g-row"><a class="btn" href="#parts">Continue with Shopify</a><a class="btn btn--small" href="#parts">Find my competitors</a></div><p class="note">On white: ink. The small one is the sticky bar’s.</p></div>
+      </div>
+      <ul>
+        <li>A button names what happens next: “Find my competitors”, not “Get started”.</li>
+        <li>One main button per screen. It moves down 1px when pressed.</li>
+        <li>Focus is a 3px ring, ink on sky and white, sky on navy.</li>
+      </ul>
+
+      <h3 class="h3">A choice, chips and a plain field</h3>
+      <div class="tile tile--sky">
+        <div class="flow flow--loose narrow">
+          <div class="choices">
+            <a class="choice" href="#parts"><b>Yes, it’s live</b><span>See your competitors’ prices and ads next to yours</span></a>
+            <a class="choice" href="#parts"><b>Not yet</b><span>Browse winning ads for ideas. No login needed</span></a>
+          </div>
+          <div class="chips"><button class="chip" type="button" aria-pressed="true">Pets</button><button class="chip" type="button" aria-pressed="false">Beauty</button><button class="chip" type="button" aria-pressed="false">Home</button><button class="chip" type="button" aria-pressed="false">Fitness</button></div>
+          <div class="field"><label for="g5">Email</label><input id="g5" type="email" autocomplete="off"></div>
+        </div>
+      </div>
+
+      <h3 class="h3">Steps and a list of questions</h3>
+      <div class="tile tile--paper">
+        <ol class="steps">
+          <li><h4 class="h3">Enter your store</h4><p>Type your store’s address. There is no app to add.</p></li>
+          <li><h4 class="h3">We find your competitors</h4><p>Stores that sell what you sell show up in about 20 seconds.</p></li>
+        </ol>
+        <div class="faq">
+          <details><summary>Does Pricio change my prices automatically?</summary><p>No. Pricio has no access to your store, so it never changes your prices.</p></details>
+          <details><summary>What can Pricio see in my store?</summary><p>Only what anyone can see on your store’s public pages: products, prices and stock.</p></details>
+        </div>
+      </div>
+      <ul>
+        <li>Numerals mark an order only. Four steps get 1 to 4. A list of features gets no numbers.</li>
+        <li>Questions use the browser’s own <code>details</code> element: they work without script and can be searched on the page.</li>
+        <li>The sticky bar shows the button again once the first field has scrolled away. It sits at the bottom on a phone and at the top on a wide screen. It hides while someone is typing and when the last field is on screen.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCREENS ================= -->
+<section class="g-sec" id="screens">
+  <div class="wrap">
+    <h2 class="h2">Product screens</h2>
+    <div class="g-body">
+      <p>The product is the only picture. If a screen does not exist in the product, it is not shown. And it is shown big: a visitor should be able to read a row of the list without leaning in.</p>
+      <div class="tile tile--sky">
+        <figure class="card"><img src="../../site-v2/assets/img/competitors-wide.webp" width="939" height="590" alt="Pricio’s tracked competitors table, on a white card."></figure>
+      </div>
+      <div class="pair">
+        <div>
+          <h3 class="h3">How a screen is shown</h3>
+          <ul>
+            <li>On a white card with a 20px corner and the card shadow. On sky, mist or navy.</li>
+            <li>One module at a time. Not a whole dashboard scaled down.</li>
+            <li>Cut just inside the module’s own border, so the site adds no second frame.</li>
+            <li>Screens may overlap, as on the first screen: the list, one of their ads, an alert. Each one stays readable.</li>
+            <li>A list may run off the right edge. It never runs off the left.</li>
+            <li>The sentence that carries the point is never cut.</li>
+            <li>Flat. No tilt, no browser frame, no phone or laptop around it.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="h3">How a screen is made</h3>
+          <ol class="g-ol">
+            <li>Log in to the demo store (Creator login). It is view only.</li>
+            <li>Chrome window 1440px wide, zoom 100%, the app’s light theme.</li>
+            <li>In DevTools, set the device pixel ratio to 2.</li>
+            <li>Right-click the module’s node, Capture node screenshot. One file per module.</li>
+            <li>Trim to just inside the border. Export WebP at quality 90. Keep the PNG master.</li>
+            <li>Name it for what it shows: <code>alert-out-of-stock.webp</code>, not <code>screenshot-3.webp</code>.</li>
+            <li>Write the alt text as what the screen says, including the numbers.</li>
+          </ol>
+        </div>
+      </div>
+      <ul>
+        <li>Demo store only. The screens in this draft come from Pricio’s live marketing images. They name real stores and are not sharp on a high-density display. Replace them with demo-store captures at twice the size before launch.</li>
+        <li>Never a customer’s data, a customer’s store or a person’s name.</li>
+        <li>Under every example that uses sample names, say so: “These store names are sample data.”</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KEY VISUAL ================= -->
+<section class="g-sec" id="kv">
+  <div class="wrap">
+    <h2 class="h2">Key visual</h2>
+    <div class="g-body">
+      <p>The first screen of the homepage, without the field. Sky, the question, and the three screens: the competitors found, one of their ads, an alert. The wordmark is top left.</p>
+      <div class="kvs">
+        <figure class="kvs__wide"><img src="key-visual/pricio-kv-a-1920x1080.png" width="1920" height="1080" alt="Key visual, version A, 16 by 9: the question on sky with three product screens"><figcaption>A, 1920 × 1080. The main one</figcaption></figure>
+        <figure><img src="key-visual/pricio-kv-a-1080x1350.png" width="1080" height="1350" alt="Key visual, version A, 4 by 5"><figcaption>A, 1080 × 1350</figcaption></figure>
+        <figure><img src="key-visual/pricio-kv-a-1080x1920.png" width="1080" height="1920" alt="Key visual, version A, 9 by 16"><figcaption>A, 1080 × 1920</figcaption></figure>
+        <figure><img src="key-visual/pricio-kv-a-1080x1080.png" width="1080" height="1080" alt="Key visual, version A, square"><figcaption>A, 1080 × 1080</figcaption></figure>
+        <figure><img src="key-visual/pricio-kv-b-1920x1080.png" width="1920" height="1080" alt="Key visual, version B: the two voices on navy with a real alert"><figcaption>B, the two voices on navy, with a real alert</figcaption></figure>
+        <figure><img src="key-visual/pricio-kv-c-1920x1080.png" width="1920" height="1080" alt="Key visual, version C: Your competitors. In plain sight."><figcaption>C, the closing line alone</figcaption></figure>
+        <figure><img src="key-visual/pricio-kv-c-1080x1350.png" width="1080" height="1350" alt="Key visual, version C, 4 by 5, the line on four short lines"><figcaption>C, 1080 × 1350</figcaption></figure>
+      </div>
+      <div class="scroll">
+        <table class="tbl">
+          <thead><tr><th>Format</th><th>Size</th><th>Where</th></tr></thead>
+          <tbody>
+            <tr><th>16 : 9</th><td class="num">1920 × 1080</td><td>Slides, a video end card</td></tr>
+            <tr><th>Share picture</th><td class="num">1200 × 630</td><td>Link previews. Version A is wired into the homepage as <code>assets/img/og-1200x630.png</code></td></tr>
+            <tr><th>4 : 5</th><td class="num">1080 × 1350</td><td>Feed</td></tr>
+            <tr><th>9 : 16</th><td class="num">1080 × 1920</td><td>Stories and Reels. The app covers part of the top and bottom: check the placement’s safe areas first</td></tr>
+            <tr><th>1 : 1</th><td class="num">1080 × 1080</td><td>Feed, a post’s cover</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>Three versions: A the question with three screens, B the two voices on navy with one alert, C the closing line alone.</li>
+        <li>All fifteen files are in <code>brand/v2/key-visual/</code>. They are exported from one page, <code>kv.html</code>, with <code>render.py</code>. Change a line or a size there, export again.</li>
+        <li>In A the list may run off the right or bottom edge. The ad and the alert stay whole.</li>
+        <li>Wide formats carry the descriptor and the address along the bottom. Tall and square versions of A carry the address top right instead, so the screens can run off the bottom.</li>
+        <li>A and B show store names inside the screens. Use C in paid ads until demo-store captures replace them.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORDS ================= -->
+<section class="g-sec" id="words">
+  <div class="wrap">
+    <h2 class="h2">Words and claims</h2>
+    <div class="g-body">
+      <p>Plain words. Short sentences. Say what the product does and where its numbers come from. A merchant should be able to check every sentence.</p>
+      <div class="tile tile--mist">
+        <p class="h3">3-day free trial: $0 today, then $99/month. Cancel anytime.</p>
+        <p class="note">The offer, word for word. It sits under every store field. Next to it, how the card is taken: “You add a card in Stripe’s checkout when the trial starts.”</p>
+      </div>
+      <div class="scroll">
+        <table class="tbl">
+          <thead><tr><th>Write</th><th>Not</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><th>Find my competitors</th><td>Get started, Try it free, Free scan</td><td>The button says what happens. Whether anything is shown before the card is not confirmed</td></tr>
+            <tr><th>3-day free trial</th><td>7 days, free forever, no card</td><td>The trial is 3 days and a card is added at the start</td></tr>
+            <tr><th>Pricio suggests a price</th><td>Pricio reprices for you, automatic pricing</td><td>The site says Pricio never changes your prices</td></tr>
+            <tr><th>Competitor tracking</th><td>Spy on, spying</td><td>It reads public pages. The word “spy” is not used</td></tr>
+            <tr><th>Flagged as likely winners</th><td>Proven ads, best ads</td><td>An ad that has run 60+ days is likely working. Nobody outside can see its results</td></tr>
+            <tr><th>Traffic rank, such as Top 100K</th><td>Their traffic, their revenue, exact sales</td><td>Google publishes groups, not visitor numbers. Sales are estimates</td></tr>
+            <tr><th>Competitor prices, ads and alerts for Shopify</th><td>Leading, best, only, #1, all-in-one platform</td><td>Rankings cannot be checked</td></tr>
+            <tr><th>Reads your public product pages</th><td>Connects to your store, syncs your catalogue</td><td>Nothing is installed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="h3">Numbers the site uses, and the sentence each comes from</h3>
+      <div class="scroll">
+        <table class="tbl">
+          <thead><tr><th>Number</th><th>The live sentence</th></tr></thead>
+          <tbody>
+            <tr><th>3 days, $0, $99/month</th><td>“3-day free trial: $0 today, then $99/month. Cancel anytime.”</td></tr>
+            <tr><th>About 20 seconds</th><td>“Stores that sell what you sell show up in about 20 seconds, each checked to be a real store.”</td></tr>
+            <tr><th>Every day</th><td>“Their prices, ads and new products are checked every day and wait in your dashboard.”</td></tr>
+            <tr><th>60+ days</th><td>“Ads running 60+ days are flagged as likely winners”</td></tr>
+            <tr><th>Up to 600 ads</th><td>“Competitor ads come from Meta’s public Ad Library, up to 600 running ads per Page, read daily.”</td></tr>
+            <tr><th>Up to 1,000 products</th><td>“Up to 1,000 products per store, on the free trial and on Pricio Pro.” In the questions only</td></tr>
+            <tr><th>Hourly, daily or weekly; about 10 seconds</th><td>“Hourly, daily or weekly, your choice. You can also re-check any listing on demand in about 10 seconds.”</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>A number goes on a page only if a live page says it in the same words. If the product changes, the sentence changes first.</li>
+        <li>No customer counts, no revenue results, no quotes from people, until there is a real one with permission.</li>
+        <li>Checked against the live homepage on 31 December 2026.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MOTION ================= -->
+<section class="g-sec" id="motion">
+  <div class="wrap">
+    <h2 class="h2">Motion</h2>
+    <div class="g-body">
+      <p>One moment of motion, on the first screen, and it tells the story: the list of competitors is there, then one of their ads is spotted, then an alert comes in. After that the page is still. Nothing fades or slides in as you scroll.</p>
+      <div class="scroll">
+        <table class="tbl">
+          <thead><tr><th>What moves</th><th>How</th></tr></thead>
+          <tbody>
+            <tr><th>The ad on the first screen</th><td>Fades in, rises 28px and grows from 97%, 620ms, starting 420ms after the page loads</td></tr>
+            <tr><th>The alert on the first screen</th><td>The same, starting at 900ms</td></tr>
+            <tr><th>A pressed button</th><td>Moves down 1px, 140ms</td></tr>
+            <tr><th>A focused field</th><td>A 4px ring appears, 140ms</td></tr>
+            <tr><th>The sticky bar</th><td>Slides in from its edge, 220ms</td></tr>
+            <tr><th>A question opening</th><td>The plus turns 45°, 160ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>One curve for everything: <code>cubic-bezier(0.2, 0.7, 0.2, 1)</code>.</li>
+        <li>The list itself never animates: it is the largest thing on the first screen and must be there at once.</li>
+        <li>With “reduce motion” on, the two arrivals do not play and every transition is off.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEVER ================= -->
+<section class="g-sec" id="never">
+  <div class="wrap">
+    <h2 class="h2">Never</h2>
+    <div class="g-body">
+      <p>Most of what makes a page look machine-made is on this list. If a design needs one of these, the design is not finished.</p>
+      <div class="pair">
+        <ul>
+          <li>A dark page with neon accents. That is the look Pricio is the opposite of.</li>
+          <li>Gradients, glows, blurred blobs, glass.</li>
+          <li>White type on sky.</li>
+          <li>Pills and circles.</li>
+          <li>Rows of identical cards with an icon on top.</li>
+          <li>A small capital label above a heading.</li>
+          <li>An interface drawn for the website.</li>
+          <li>Screens that are tilted, framed in a browser or shown inside a device.</li>
+        </ul>
+        <ul>
+          <li>Counters that count up, or a row of big statistics.</li>
+          <li>Quote cards without a real, named, permitted quote.</li>
+          <li>A strip of logos of stores that are not customers.</li>
+          <li>Emoji and sparkle icons.</li>
+          <li>Centred everything.</li>
+          <li>Entrance animations on scroll.</li>
+          <li>Words that cannot be checked.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="g-foot">
+  <a class="logo logo--on-navy" href="../../site-v2/index.html" aria-label="Pricio"><img src="../logo/pricio-mark.png" width="32" height="32" alt=""><span>PRICIO<i>.</i></span></a>
+  <ul><li><a href="../../site-v2/index.html">The site</a></li><li><a href="key-visual/kv.html">Key visual page</a></li></ul>
+  <p>Draft 0.2, 31 December 2026</p>
+</footer>
+
+</body>
+</html>
