@@ -64,8 +64,8 @@ window.PRICIO_APPLY_VARIANT = function () {
   headline.textContent = text;
   /* the line under the headline answers it: a variant can bring its own */
   var lead = document.querySelector('[data-variant-lead]');
-  /* a number stays on the line with its unit: "20 seconds" and "60+ days" never break in the middle */
-  if (lead && variant.lead) lead.textContent = variant.lead.replace(/(\d\+?) (seconds|days)/g, '$1\u00a0$2');
+  /* a number stays on the line with what it counts: "20 seconds" and "60+ days" never break in the middle */
+  if (lead && variant.lead) lead.textContent = variant.lead.replace(/(\d\+?) (?=[A-Za-z])/g, '$1\u00a0');
   /* the screens under the field: the set the variant names, or the default set when it names none or one that is not on the page */
   var sets = [].slice.call(document.querySelectorAll('[data-proof]'));
   var wanted = sets.some(function (el) { return el.getAttribute('data-proof') === variant.proof; }) ? variant.proof : 'found';

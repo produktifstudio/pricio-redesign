@@ -89,6 +89,9 @@
   .states > div { display: grid; gap: 0.625rem; }
   .states small { font-size: 0.875rem; font-weight: 700; }
   .states .ask { margin-top: 0; }
+  /* a sample tile is narrower than the page: on a phone the offer follows the screen so its first sentence still fits on one line */
+  .tile .terms { font-size: min(0.875rem, 3.6vw); }
+  .tile .offer { font-size: min(1.3125rem, 3.6vw); }
   .g-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
   /* on the site these two come from .page--sky, the start flow's own canvas */
   .tile--sky .choice:hover { background: var(--ink); color: #fff; }
@@ -116,11 +119,11 @@
 <header class="g-cover">
   <div class="g-cover__top">
     <a class="logo" href="../../site-v2/index.html" aria-label="Pricio"><img src="../logo/pricio-mark-dark.png" width="32" height="32" alt=""><span>PRICIO<i>.</i></span></a>
-    <span>Brand guideline, draft 0.2, 31 December 2026</span>
+    <span>Brand guideline, draft 0.2, 31&nbsp;December 2026</span>
   </div>
   <h1 class="mega">Brand <br>guideline</h1>
   <p class="lead">The competitor Pricio is measured against is a near-black page with a neon accent. Pricio goes the other way: daylight. A sky-blue canvas, one question in very large type, and real screens from the product, shown big. This page is the rules for that.</p>
-  <p class="note">A draft, built from the live product and the live site. Every colour is Pricio’s own, sampled from the product or the logo. The direction was approved on 31 December 2026.</p>
+  <p class="note">A draft, built from the live product and the live site. Every colour is Pricio’s own, sampled from the product or the logo. The direction was approved on 31&nbsp;December 2026.</p>
   <nav class="g-index" aria-label="Contents">
     <a href="#idea">The idea</a><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#shape">Space and shape</a><a href="#voices">The two voices</a><a href="#parts">Parts</a><a href="#screens">Product screens</a><a href="#kv">Key visual</a><a href="#words">Words and claims</a><a href="#motion">Motion</a><a href="#never">Never</a>
   </nav>
@@ -238,7 +241,7 @@
           </tbody>
         </table>
       </div>
-      <p class="note">Ratios are computed with the WCAG 2 formula. Body text needs 4.5 : 1, large text and parts of the interface 3 : 1. The orange and green inside the product’s screens appear only inside screenshots. They are not brand colours.</p>
+      <p class="note">Ratios are computed with the WCAG&nbsp;2&nbsp;formula. Body text needs 4.5&nbsp;:&nbsp;1, large text and parts of the interface 3&nbsp;:&nbsp;1. The orange and green inside the product’s screens appear only inside screenshots. They are not brand colours.</p>
     </div>
   </div>
 </section>
@@ -254,15 +257,15 @@
         <table class="tbl tbl--wide">
           <thead><tr><th>Style</th><th>Weight</th><th>Size</th><th>Line height</th><th>Letter-spacing</th></tr></thead>
           <tbody>
-            <tr><th>The question</th><td>900</td><td>Phone: 18.4% of the screen width, 52 to 92px, three lines. From 640px: 12.5% of the width, up to 184px, two lines</td><td class="num">0.9, then 0.86</td><td class="num">−0.045em, then −0.048em</td></tr>
-            <tr><th>The closing line</th><td>900</td><td>Phone: 14% of the width, 48 to 92px. From 640px: 10.4% of the width, up to 156px</td><td class="num">0.9, then 0.86</td><td class="num">as above</td></tr>
-            <tr><th>Heading</th><td>800</td><td>8.6% of the width, 34 to 72px</td><td class="num">1</td><td class="num">−0.035em</td></tr>
+            <tr><th>The question</th><td>900</td><td>Phone: 18.4%&nbsp;of the screen width, 52&nbsp;to&nbsp;92px, three lines. From 640px: 12.5%&nbsp;of the width, up to 184px, two lines</td><td class="num">0.9, then 0.86</td><td class="num">−0.045em, then −0.048em</td></tr>
+            <tr><th>The closing line</th><td>900</td><td>Phone: 14%&nbsp;of the width, 48&nbsp;to&nbsp;92px. From 640px: 10.4%&nbsp;of the width, up to 156px</td><td class="num">0.9, then 0.86</td><td class="num">as above</td></tr>
+            <tr><th>Heading</th><td>800</td><td>8.6%&nbsp;of the width, 34&nbsp;to&nbsp;72px</td><td class="num">1</td><td class="num">−0.035em</td></tr>
             <tr><th>Small heading</th><td>700</td><td>21px</td><td class="num">1.2</td><td class="num">−0.015em</td></tr>
-            <tr><th>Lead</th><td>500</td><td>18 to 21px</td><td class="num">1.45</td><td class="num">0</td></tr>
+            <tr><th>Lead</th><td>500</td><td>18&nbsp;to&nbsp;21px</td><td class="num">1.45</td><td class="num">0</td></tr>
             <tr><th>Body</th><td>400</td><td>17px</td><td class="num">1.55</td><td class="num">0</td></tr>
             <tr><th>Note</th><td>400</td><td>14px. The smallest size on the site</td><td class="num">1.5</td><td class="num">0</td></tr>
             <tr><th>Step numeral</th><td>900</td><td>80px, 120px from 992px. Teal</td><td class="num">0.8</td><td class="num">−0.06em</td></tr>
-            <tr><th>Price numeral</th><td>900</td><td>30% of the width, 112 to 240px</td><td class="num">0.78</td><td class="num">−0.065em</td></tr>
+            <tr><th>Price numeral</th><td>900</td><td>30%&nbsp;of the width, 112&nbsp;to&nbsp;240px</td><td class="num">0.78</td><td class="num">−0.065em</td></tr>
             <tr><th>Wordmark</th><td>Outfit 600</td><td>20px in the header</td><td class="num">1</td><td class="num">0.08em</td></tr>
           </tbody>
         </table>
@@ -270,7 +273,7 @@
       <div class="spec">
         <div><p class="h2">See the ads they keep running</p><small>Heading</small></div>
         <div><p class="h3">We find your competitors</p><small>Small heading</small></div>
-        <div><p class="lead">Pricio finds your competitors in about 20 seconds. Then it checks their prices, ads and new products every day.</p><small>Lead</small></div>
+        <div><p class="lead">Pricio finds your competitors in about 20&nbsp;seconds. Then it checks their prices, ads and new products every day.</p><small>Lead</small></div>
         <div><p>Only what anyone can see on your store’s public pages: products, prices and stock. Pricio has no access to your store’s admin, orders or customers.</p><small>Body</small></div>
         <div><p class="g-num">1 2 3 4</p><small>Step numerals. Numbers mark an order and nothing else</small></div>
       </div>
@@ -281,7 +284,7 @@
             <li>Sentence case everywhere. Left aligned, always.</li>
             <li>The question breaks where it is told to: three lines on a phone, two from 640px. Check the breaks when the words change.</li>
             <li>A headline that comes from an ad is sized by its length. The site does this by itself: see the developer handover.</li>
-            <li>Headings from 34px up are set tight, with a line height of 1 or less. Everything under that keeps normal spacing.</li>
+            <li>Headings from 34px up are set tight, with a line height of&nbsp;1 or less. Everything under that keeps normal spacing.</li>
             <li>Typographic apostrophes and quotes: store’s, “bought in past month”.</li>
           </ul>
         </div>
@@ -347,7 +350,7 @@
       <div class="tile tile--navy">
         <ul class="moves">
           <li><p>PawNest is out of stock on Cat Tunnel Donut Bed. <b>Raise to $42.90 while they restock.</b></p></li>
-          <li><p>Kittyhaus dropped to $16.49 on Silvervine Dental Sticks, 13% under you.</p></li>
+          <li><p>Kittyhaus dropped to $16.49 on Silvervine Dental Sticks, 13%&nbsp;under you.</p></li>
         </ul>
         <p class="note">Examples of alerts, in the words the live site uses. These store names are sample data.</p>
       </div>
@@ -387,7 +390,7 @@
         <div class="states">
           <div><small>Empty. The label says what to type, the example shows the format.</small>
             <form class="ask" onsubmit="return false"><label class="ask__label" for="g1">Your store URL <span>Nothing to install</span></label><div class="ask__row"><input id="g1" type="text" inputmode="url" placeholder="yourstore.com" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" type="submit">Find my competitors</button></div></form>
-            <p class="terms"><strong><span class="keep">3-day free trial: $0 today, then $99/month.</span> <span class="keep">Cancel anytime.</span></strong></p></div>
+            <p class="terms"><strong><span class="keep">3-day free trial: $0&nbsp;today, then $99/month.</span> <span class="keep">Cancel anytime.</span></strong></p></div>
           <div><small>Not an address. The message is ink on a white slip with a red edge, because red text is too weak on sky.</small>
             <form class="ask is-invalid" onsubmit="return false"><label class="ask__label" for="g2">Your store URL <span>Nothing to install</span></label><div class="ask__row"><input id="g2" type="text" value="my store" aria-invalid="true" aria-describedby="g2-error"><button class="btn" type="submit">Find my competitors</button></div><p class="ask__error" id="g2-error">Type your store’s full URL, like yourstore.com</p></form></div>
         </div>
@@ -397,9 +400,9 @@
         <li>The text in the field is 18px. Under 16px, iOS zooms the page when the field is tapped.</li>
         <li>URL keyboard, no auto-capitals, no autocorrect. A pasted link is cleaned to the bare address when the form is sent.</li>
         <li>Under 640px the button sits under the field at the same width. From 640px they share one frame.</li>
-        <li>The offer always follows, word for word: “3-day free trial: $0 today, then $99/month. Cancel anytime.” Nothing comes after it.</li>
+        <li>The offer always follows, word for word: “3-day free trial: $0&nbsp;today, then $99/month. Cancel anytime.” Nothing comes after it.</li>
         <li>When the offer needs two lines, it breaks between its two sentences: the first line is the whole offer with the price, the second is “Cancel anytime.” The price is never left on a line of its own.</li>
-        <li>A number stays on the line with its unit: “20 seconds”, “$0 today”, “3 days”, “60+ days”. In the pages they are joined by a no-break space.</li>
+        <li>A number stays on the line with what it counts: “20&nbsp;seconds”, “$0&nbsp;today”, “3&nbsp;days”, “60+&nbsp;days”. In the pages they are joined by a no-break space.</li>
       </ul>
 
       <h3 class="h3">Buttons</h3>
@@ -430,7 +433,7 @@
       <div class="tile tile--paper">
         <ol class="steps">
           <li><h4 class="h3">Enter your store URL</h4><p>No app to install. Pricio reads your public product pages.</p></li>
-          <li><h4 class="h3">We find your competitors</h4><p>Stores that sell what you sell show up in about 20 seconds.</p></li>
+          <li><h4 class="h3">We find your competitors</h4><p>Stores that sell what you sell show up in about 20&nbsp;seconds.</p></li>
         </ol>
         <div class="faq">
           <details><summary>Does Pricio change my prices automatically?</summary><p>No. Pricio has no access to your store, so it never changes your prices.</p></details>
@@ -438,7 +441,7 @@
         </div>
       </div>
       <ul>
-        <li>Numerals mark an order only. Four steps get 1 to 4. A list of features gets no numbers.</li>
+        <li>Numerals mark an order only. Four steps get 1&nbsp;to&nbsp;4. A list of features gets no numbers.</li>
         <li>Questions use the browser’s own <code>details</code> element: they work without script and can be searched on the page.</li>
         <li>The sticky bar shows the button again once the first field has scrolled away. It sits at the bottom on a phone and at the top on a wide screen. It hides while someone is typing and when the last field is on screen.</li>
       </ul>
@@ -481,9 +484,9 @@
           <ol class="g-ol">
             <li>Log in to the demo store (Creator login). It is view only.</li>
             <li>Chrome window 1440px wide, zoom 100%, the app’s light theme.</li>
-            <li>In DevTools, set the device pixel ratio to 2.</li>
+            <li>In DevTools, set the device pixel ratio to&nbsp;2.</li>
             <li>Right-click the module’s node, Capture node screenshot. One file per module.</li>
-            <li>Trim to just inside the border. Export WebP at quality 90. Keep the PNG master.</li>
+            <li>Trim to just inside the border. Export WebP at quality&nbsp;90. Keep the PNG master.</li>
             <li>For a phone, capture the app at a phone’s width (412px) and three times the size, so the words in the picture are as sharp as the page’s own.</li>
             <li>Name it for what it shows: <code>alert-out-of-stock.webp</code>, not <code>screenshot-3.webp</code>.</li>
             <li>Write the alt text as what the screen says, including the numbers.</li>
@@ -528,7 +531,7 @@
       </div>
       <ul>
         <li>Three versions: A the question with three screens, B the two voices on navy with one alert, C the closing line alone.</li>
-        <li>All fifteen files are in <code>brand/v2/key-visual/</code>. They are exported from one page, <code>kv.html</code>, with <code>render.py</code>. Change a line or a size there, export again.</li>
+        <li>All fifteen files are in <code>brand/v2/key-visual/</code>&#8288;. They are exported from one page, <code>kv.html</code>, with <code>render.py</code>. Change a line or a size there, export again.</li>
         <li>In A the list may run off the right or bottom edge. The ad and the alert stay whole.</li>
         <li>Wide formats carry the descriptor and the address along the bottom. Tall and square versions of A carry the address top right instead, so the screens can run off the bottom.</li>
         <li>A and B show store names inside the screens. Use C in paid ads until demo-store captures replace them.</li>
@@ -544,7 +547,7 @@
     <div class="g-body">
       <p>Plain words. Short sentences. Say what the product does and where its numbers come from. A merchant should be able to check every sentence.</p>
       <div class="tile tile--mist">
-        <p class="h3">3-day free trial: $0 today, then $99/month. Cancel anytime.</p>
+        <p class="h3 offer"><span class="keep">3-day free trial: $0&nbsp;today, then $99/month.</span> <span class="keep">Cancel anytime.</span></p>
         <p class="note">The offer, word for word. It sits under every store field, with nothing after it.</p>
       </div>
       <div class="scroll">
@@ -552,10 +555,10 @@
           <thead><tr><th>Write</th><th>Not</th><th>Why</th></tr></thead>
           <tbody>
             <tr><th>Find my competitors</th><td>Get started, Try it free, Free scan</td><td>The button says what happens. Whether anything is shown before the card is not confirmed</td></tr>
-            <tr><th>3-day free trial</th><td>7 days, free forever, no card</td><td>The trial is 3 days and a card is added at the start</td></tr>
+            <tr><th>3-day free trial</th><td>7&nbsp;days, free forever, no card</td><td>The trial is 3&nbsp;days and a card is added at the start</td></tr>
             <tr><th>Pricio suggests a price</th><td>Pricio reprices for you, automatic pricing</td><td>The site says Pricio never changes your prices</td></tr>
             <tr><th>Competitor tracking</th><td>Spy on, spying</td><td>It reads public pages. The word “spy” is not used</td></tr>
-            <tr><th>Flagged as likely winners</th><td>Proven ads, best ads</td><td>An ad that has run 60+ days is likely working. Nobody outside can see its results</td></tr>
+            <tr><th>Flagged as likely winners</th><td>Proven ads, best ads</td><td>An ad that has run 60+&nbsp;days is likely working. Nobody outside can see its results</td></tr>
             <tr><th>Traffic rank, such as Top 100K</th><td>Their traffic, their revenue, exact sales</td><td>Google publishes groups, not visitor numbers. Sales are estimates</td></tr>
             <tr><th>Competitor prices, ads and alerts for Shopify</th><td>Leading, best, only, #1, all-in-one platform</td><td>Rankings cannot be checked</td></tr>
             <tr><th>Reads your public product pages</th><td>Connects to your store, syncs your catalogue</td><td>Nothing is installed</td></tr>
@@ -570,20 +573,20 @@
         <table class="tbl">
           <thead><tr><th>Number</th><th>The live sentence</th></tr></thead>
           <tbody>
-            <tr><th>3 days, $0, $99/month</th><td>“3-day free trial: $0 today, then $99/month. Cancel anytime.”</td></tr>
-            <tr><th>About 20 seconds</th><td>“Stores that sell what you sell show up in about 20 seconds, each checked to be a real store.” The number stays with finding stores. It is not said of Amazon listings or of price matching</td></tr>
+            <tr><th>3&nbsp;days, $0, $99/month</th><td>“3-day free trial: $0&nbsp;today, then $99/month. Cancel anytime.”</td></tr>
+            <tr><th>About 20&nbsp;seconds</th><td>“Stores that sell what you sell show up in about 20&nbsp;seconds, each checked to be a real store.” The number stays with finding stores. It is not said of Amazon listings or of price matching</td></tr>
             <tr><th>Every day</th><td>“Their prices, ads and new products are checked every day and wait in your dashboard.”</td></tr>
-            <tr><th>60+ days</th><td>“Ads running 60+ days are flagged as likely winners”</td></tr>
-            <tr><th>Up to 600 ads</th><td>“Competitor ads come from Meta’s public Ad Library, up to 600 running ads per Page, read daily.”</td></tr>
-            <tr><th>Up to 1,000 products</th><td>“Up to 1,000 products per store, on the free trial and on Pricio Pro.” In the questions only</td></tr>
-            <tr><th>Hourly, daily or weekly; about 10 seconds</th><td>“Hourly, daily or weekly, your choice. You can also re-check any listing on demand in about 10 seconds.”</td></tr>
+            <tr><th>60+&nbsp;days</th><td>“Ads running 60+&nbsp;days are flagged as likely winners”</td></tr>
+            <tr><th>Up to 600&nbsp;ads</th><td>“Competitor ads come from Meta’s public Ad Library, up to 600&nbsp;running ads per Page, read daily.”</td></tr>
+            <tr><th>Up to 1,000&nbsp;products</th><td>“Up to 1,000&nbsp;products per store, on the free trial and on Pricio Pro.” In the questions only</td></tr>
+            <tr><th>Hourly, daily or weekly; about 10&nbsp;seconds</th><td>“Hourly, daily or weekly, your choice. You can also re-check any listing on demand in about 10&nbsp;seconds.”</td></tr>
           </tbody>
         </table>
       </div>
       <ul>
         <li>A number goes on a page only if a live page says it in the same words. If the product changes, the sentence changes first.</li>
         <li>No customer counts, no revenue results, no quotes from people, until there is a real one with permission.</li>
-        <li>Checked against the live homepage on 31 December 2026.</li>
+        <li>Checked against the live homepage on 31&nbsp;December 2026.</li>
       </ul>
     </div>
   </div>
@@ -653,7 +656,7 @@
 <footer class="g-foot">
   <a class="logo logo--on-navy" href="../../site-v2/index.html" aria-label="Pricio"><img src="../logo/pricio-mark.png" width="32" height="32" alt=""><span>PRICIO<i>.</i></span></a>
   <ul><li><a href="../../site-v2/index.html">The site</a></li><li><a href="key-visual/kv.html">Key visual page</a></li></ul>
-  <p>Draft 0.2, 31 December 2026</p>
+  <p>Draft 0.2, 31&nbsp;December 2026</p>
 </footer>
 
 </body>

@@ -634,6 +634,8 @@ body:has(.page--sky) { background: var(--sky); }   /* no seam between the header
   .sources { gap: 1.5rem; }
 
   /* the price */
+  /* on a phone a second sentence marked like this starts on its own line, so no line ends on its first word */
+  .keep-m { display: inline-block; }
   .price { gap: 2.25rem; }
   /* sized so the first sentence of the offer, the one with the price, fits on one line on a phone from 320px wide */
   .price__main .lead { font-size: clamp(0.8125rem, 4.3vw, 1.0625rem); }
